@@ -147,34 +147,24 @@
       margin-bottom: 1rem;
     }
     
-    .publication-item {
-      padding-bottom: 1.5rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid rgba(0,0,0,0.05);
+    .pub-group {
+      font-weight: 600;
+      margin: 1.5rem 0 0.75rem;
     }
     
-    .publication-item:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
+    .pub-list {
+      padding-left: 1.25rem;
     }
     
-    .publication-title {
-      font-weight: 500;
-      margin-bottom: 0.5rem;
-    }
-    
-    .publication-authors {
-      font-size: 0.95rem;
-      margin-bottom: 0.5rem;
-    }
-    
-    .publication-venue {
-      font-style: italic;
-      color: var(--secondary-color);
-      margin-bottom: 0.75rem;
+    .pub-list li {
+      margin-bottom: 0.6rem;
       font-size: 0.95rem;
     }
+    
+    .pub-list small a {
+      text-decoration: none;
+    }
+    
     
     .btn-sm {
       padding: 0.25rem 0.5rem;
@@ -211,23 +201,6 @@
       color: var(--primary-color);
       margin-bottom: 0.75rem;
       display: inline-block;
-    }
-    
-    .conference-item {
-      margin-bottom: 1rem;
-      padding-left: 1.5rem;
-      position: relative;
-    }
-    
-    .conference-item::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.5rem;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--primary-color);
     }
     
     .thesis-img {
@@ -355,157 +328,63 @@
           <div class="academic-section" id="publications">
             <h2 class="section-title">Publications</h2>
 
-            <div class="publication-item">
-              <span class="year-badge">2025</span>
-              <h4 class="publication-title">"Deep Learning for Clouds and Cloud Shadow Segmentation in Methane Satellite and Airborne Imaging Spectroscopy"</h4>
-			  <p class="publication-authors">M. Pérez-Carrasco, M. Nasr, S. Roche, C. Chan Miller, Z. Zhang, C. F. Park, E. Walker, C. Garraffo, D. Finkbeiner, R. Gautam, S. Wofsy</p>
-              <p class="publication-venue">Under review, 2025</p>
-              <div>
-                <a href="https://arxiv.org/abs/2509.19665" class="btn btn-outline-primary btn-sm me-2">Preprint</a>
-                <a href="https://doi.org/10.7910/DVN/IKLZOJ" class="btn btn-outline-secondary btn-sm me-2">Data & Code</a>
-                <a href="bib/msat_cs.bib" class="btn btn-outline-secondary btn-sm">BibTex</a>
-              </div>
-            </div>
+            <h5 class="pub-group">Journal articles</h5>
+            <ul class="pub-list">
+              <li><strong>M. Pérez-Carrasco</strong> et al. "Deep Learning for Clouds and Cloud Shadow Segmentation in Methane Satellite and Airborne Imaging Spectroscopy." <em>IEEE Transactions on Geoscience and Remote Sensing</em>, 64, 2026.
+                <small><a href="https://doi.org/10.1109/TGRS.2026.3672371">Paper</a> · <a href="https://arxiv.org/abs/2509.19665">Preprint</a> · <a href="https://doi.org/10.7910/DVN/IKLZOJ">Data &amp; Code</a> · <a href="bib/msat_cs.bib">BibTeX</a></small></li>
+              <li>Z. Zhang et al. "Automatic methane plume masking based on wavelet transform image processing: application to MethaneAIR and MethaneSAT data." <em>Atmospheric Measurement Techniques</em>, 19, 4637–4651, 2026.
+                <small><a href="https://amt.copernicus.org/articles/19/4637/2026/">Paper</a> · <a href="https://amt.copernicus.org/articles/19/4637/2026/amt-19-4637-2026.bib">BibTeX</a></small></li>
 
-            <div class="publication-item">
-              <span class="year-badge">2023</span>
-              <h4 class="publication-title">"Alert Classification for the ALeRCE Broker System: The Anomaly Detector"</h4>
-			  <p class="publication-authors">M. Pérez-Carrasco, G. Cabrera-Vives, L. Hernandez-García, F. Förster, P. Sanchez-Saez, A. M. Muñoz Arancibia, J. Arredondo, N. Astorga, F. E. Bauer, A. Bayo, M. Catelan, R. Dastidar, P. A. Estévez, P. Lira, and G. Pignata</p>
-              <p class="publication-venue">The Astronomical Journal, 2023</p>
-              <div>
-                <a href="https://iopscience.iop.org/article/10.3847/1538-3881/ace0c1/meta" class="btn btn-outline-primary btn-sm me-2">Paper</a>
-                <a href="https://github.com/mperezcarrasco/AnomalyALeRCE" class="btn btn-outline-secondary btn-sm me-2">Repository</a>
-                <a href="bib/anomaly.bib" class="btn btn-outline-secondary btn-sm">BibTex</a>
-              </div>
-            </div>
+              <li><strong>M. Pérez-Carrasco</strong> et al. "Alert Classification for the ALeRCE Broker System: The Anomaly Detector." <em>The Astronomical Journal</em>, 2023.
+                <small><a href="https://iopscience.iop.org/article/10.3847/1538-3881/ace0c1/meta">Paper</a> · <a href="https://github.com/mperezcarrasco/AnomalyALeRCE">Code</a> · <a href="bib/anomaly.bib">BibTeX</a></small></li>
             
-            <div class="publication-item">
-              <span class="year-badge">2022</span>
-              <h4 class="publication-title">"Precision silviculture: use of UAVs and comparison of deep learning models for the identification and segmentation of tree crowns in pine crops"</h4>
-              <p class="publication-authors">M. Pérez-Carrasco, B. Karelovic, R. Molina, R. Saavedra-Passache, Pierluigi Cerulo, and G. Cabrera-Vives</p>
-              <p class="publication-venue">International Journal of Digital Earth (IJDE), 2022</p>
-              <div>
-                <a href="https://www.tandfonline.com/doi/full/10.1080/17538947.2022.2152882" class="btn btn-outline-primary btn-sm me-2">Paper</a>
-                <a href="bib/deephub.bib" download="deephub.bib" class="btn btn-outline-secondary btn-sm">BibTex</a>
-              </div>
-            </div>
+              <li><strong>M. Pérez-Carrasco</strong>, B. Karelovic, R. Molina, R. Saavedra-Passache, P. Cerulo, G. Cabrera-Vives. "Precision silviculture: use of UAVs and comparison of deep learning models for the identification and segmentation of tree crowns in pine crops." <em>International Journal of Digital Earth</em>, 2022.
+                <small><a href="https://www.tandfonline.com/doi/full/10.1080/17538947.2022.2152882">Paper</a> · <a href="bib/deephub.bib" download="deephub.bib">BibTeX</a></small></li>
             
-            <div class="publication-item">
-              <span class="year-badge">2021</span>
-              <h4 class="publication-title">"Searching for Changing-state AGNs in Massive Data Sets. I. Applying Deep Learning and Anomaly-detection Techniques to Find AGNs with Anomalous Variability Behaviors"</h4>
-              <p class="publication-authors">P. Sanchez-Saez, et al.</p>
-              <p class="publication-venue">Astronomical Journal, 2021</p>
-              <div>
-                <a href="https://iopscience.iop.org/article/10.3847/1538-3881/ac1426/meta" class="btn btn-outline-primary btn-sm me-2">Paper</a>
-                <a href="bib/agn.bib" download="alerce.bib" class="btn btn-outline-secondary btn-sm">BibTex</a>
-              </div>
-            </div>
+              <li>P. Sánchez-Sáez et al. "Searching for Changing-state AGNs in Massive Data Sets. I. Applying Deep Learning and Anomaly-detection Techniques to Find AGNs with Anomalous Variability Behaviors." <em>The Astronomical Journal</em>, 2021.
+                <small><a href="https://iopscience.iop.org/article/10.3847/1538-3881/ac1426/meta">Paper</a> · <a href="bib/agn.bib" download="alerce.bib">BibTeX</a></small></li>
             
-            <div class="publication-item">
-              <span class="year-badge">2021</span>
-              <h4 class="publication-title">"The Automatic Learning for the Rapid Classification of Events (ALeRCE) Alert Broker"</h4>
-              <p class="publication-authors">F. Förster, et al.</p>
-              <p class="publication-venue">The Astronomical Journal (AJ), 2021</p>
-              <div>
-                <a href="https://iopscience.iop.org/article/10.3847/1538-3881/abe9bc/meta" class="btn btn-outline-primary btn-sm me-2">Paper</a>
-                <a href="https://github.com/alercebroker" class="btn btn-outline-secondary btn-sm me-2">Repository</a>
-                <a href="bib/alerce.bib" download="alerce.bib" class="btn btn-outline-secondary btn-sm">BibTex</a>
-              </div>
-            </div>
+              <li>F. Förster et al. "The Automatic Learning for the Rapid Classification of Events (ALeRCE) Alert Broker." <em>The Astronomical Journal</em>, 2021.
+                <small><a href="https://iopscience.iop.org/article/10.3847/1538-3881/abe9bc/meta">Paper</a> · <a href="https://github.com/alercebroker">Code</a> · <a href="bib/alerce.bib" download="alerce.bib">BibTeX</a></small></li>
             
-            <div class="publication-item">
-              <span class="year-badge">2019</span>
-              <h4 class="publication-title">"Multiband galaxy morphologies for CLASH: a convolutional neural network transferred from CANDELS"</h4>
-              <p class="publication-authors">M. Pérez-Carrasco, G. Cabrera-Vives, M. Martinez-Marín, P. Cerulo, R. Demarco, P. Protopapas, J. Godoy, and M. Huertas-Company</p>
-              <p class="publication-venue">Publications of the Astronomical Society of the Pacific, 2019</p>
-              <div>
-                <a href="https://iopscience.iop.org/article/10.1088/1538-3873/aaeeb4" class="btn btn-outline-primary btn-sm me-2">Paper</a>
-                <a href="https://github.com/mperezcarrasco/CLASH" class="btn btn-outline-secondary btn-sm me-2">Repository</a>
-                <a href="bib/clash.bib" download="clash.bib" class="btn btn-outline-secondary btn-sm">BibTex</a>
-              </div>
-            </div>
+              <li><strong>M. Pérez-Carrasco</strong>, G. Cabrera-Vives, M. Martinez-Marín, P. Cerulo, R. Demarco, P. Protopapas, J. Godoy, M. Huertas-Company. "Multiband galaxy morphologies for CLASH: a convolutional neural network transferred from CANDELS." <em>Publications of the Astronomical Society of the Pacific</em>, 2019.
+                <small><a href="https://iopscience.iop.org/article/10.1088/1538-3873/aaeeb4">Paper</a> · <a href="https://github.com/mperezcarrasco/CLASH">Code</a> · <a href="bib/clash.bib" download="clash.bib">BibTeX</a></small></li>
+            </ul>
+
+            <h5 class="pub-group">Preprints</h5>
+            <ul class="pub-list">
+              <li><strong>M. Pérez-Carrasco</strong> et al. "Plume Segmentation from MethaneSAT with Cross-Sensor Transfer Learning and Physics-Informed Postprocessing." <em>arXiv preprint</em>, 2026.
+                <small><a href="https://arxiv.org/abs/2605.24273">Preprint</a></small></li>
+              <li><strong>M. Pérez-Carrasco</strong>, Q. Zhu, C. Garraffo, X. Liu, J. Chen. "Satellite-Based CO and NO<sub>x</sub> Emission Estimates from South-Central Chilean Plantation Fires." <em>EarthArXiv preprint</em>, 2026.
+                <small><a href="https://doi.org/10.31223/X5Q812">Preprint</a></small></li>
+            </ul>
           </div>
           
           <!-- Conference Contributions Section -->
           <div class="academic-section" id="conferences">
             <h2 class="section-title">Conference Contributions</h2>
             
-            <div class="row">
-              <div class="col-lg-12">
-                <div class="conference-item mb-4">
-                  <strong>NeurIPS 2024:</strong> LatinX in AI Workshop - Finance and Sponsorship Co-Chair
-                </div>
-                
-                <div class="conference-item mb-4">
-                  <strong>ICML 2023: Workshop on Machine Learning for Astrophysics</strong>
-                  <div class="mt-2">
-                    <p class="mb-2"><em>"Positional encodings for light curve transformers: Playing with positions and attention".</em> Oral Presentation. </p>
-                    <small class="text-muted">Daniel Moreno-Cartagena, Guillermo Cabrera-Vives, Pavlos Protopapas, Cristobal Donoso-Oliva, Manuel Pérez-Carrasco, Martina Cádiz-Leyton</small></p>
-					<a href="https://arxiv.org/abs/2308.06404" class="btn btn-outline-primary btn-sm me-2">Paper</a>
-					<a href="https://icml.cc/virtual/2023/28197" class="btn btn-outline-primary btn-sm me-2">Oral Presentation</a>
-					<a href="bib/transformers_icml.bib" download="transformer_icml.bib" class="btn btn-outline-secondary btn-sm">BibTex</a>
-                  </div>
-
-                  <div class="mt-2 mb-3">
-                    <p class="mb-2"><em>"Multi-Class Deep SVDD: Anomaly Detection Approach in Astronomy with Distinct Inlier Categories".  </em> Poster Presentation. </p>
-                    <small class="text-muted">M. Pérez-Carrasco, G. Cabrera-Vives, L. Hernández-Garcıa, F. Förster, P. Sánchez-Sáez, A. Munoz Arancibia, N. Astorga, F.E. Bauer, A. Bayo, M. Cádiz-Leyton, M. Catelan, P.A. Estévez</small> </p>
-					<a href="https://arxiv.org/abs/2308.05011" class="btn btn-outline-primary btn-sm me-2">Paper</a>
-					<a href="https://icml.cc/media/PosterPDFs/ICML%202023/28161.png?t=1690060216.8595192" class="btn btn-outline-primary btn-sm me-2">Poster</a>
-					<a href="bib/anomaly_icml.bib" download="clash.bib" class="btn btn-outline-secondary btn-sm">BibTex</a>
-                  </div>
-
-                  <div class="mt-2 mb-3">
-                    <p class="mb-2"><em>"Domain adaptation via minimax entropy for real/bogus classification of astronomical alerts".  </em> Poster Presentation. </p>
-                    <small class="text-muted">Guillermo Cabrera-Vives, César Bolivar, Francisco Förster, Alejandra M. Munoz Arancibia, Manuel Pérez-Carrasco, Esteban Reyes</small> </p>
-					<a href="https://arxiv.org/abs/2308.07538" class="btn btn-outline-primary btn-sm me-2">Paper</a>
-					<a href="https://icml.cc/media/PosterPDFs/ICML%202023/28173.png?t=1689963014.762162" class="btn btn-outline-primary btn-sm me-2">Poster</a>
-					<a href="bib/domain_icml.bib" download="domain_icml.bib" class="btn btn-outline-secondary btn-sm">BibTex</a>
-				</div>
-
-                </div>
-                <div class="conference-item mb-4">
-                  <strong>NeurIPS 2023: Workshop on Tackling Climate Change with Machine Learning</strong>
-                  <div class="mt-2">
-                    <p class="mb-2"><em>"Hyperspectral shadow removal with Iterative Logistic Regression and latent Parametric Linear Combination of Gaussians"</em>. Poster Presentation. </p>
-                    <small class="text-muted">Core Francisco Park, Maya Nasr, Manuel Pérez-Carrasco, Eleanor Walker, Douglas Finkbeiner, Cecilia Garraffo</small></p>
-					<a href="https://arxiv.org/abs/2312.15386" class="btn btn-outline-primary btn-sm me-2">Paper</a>
-					<a href="https://neurips.cc/media/PosterPDFs/NeurIPS%202023/76923.png?t=1701715055.9627724" class="btn btn-outline-primary btn-sm me-2">Poster</a>
-					<a href="bib/logistic_neurips.bib" download="logistic_neurips.bib" class="btn btn-outline-secondary btn-sm">BibTex</a>
-                  </div>
-                </div>
-                
-                <div class="conference-item mb-4">
-                  <strong>NeurIPS 2021: Workshop on Distribution Shift</strong> - Poster Presenter
-                  <div class="mt-2">
-                    <p class="mb-2"><em>"Con<sup>2</sup>DA: Simplifying Semi-supervised Domain Adaptation by Learning Consistent and Contrastive Feature Representations"</em></p>
-                    <small class="text-muted">Manuel Pérez-Carrasco, Pavlos Protopapas, Guillermo Cabrera-Vives</small></p>
-					<a href="https://arxiv.org/abs/2204.01558" class="btn btn-outline-primary btn-sm me-2">Paper</a>
-					<a href="https://neurips.cc/virtual/2021/35524" class="btn btn-outline-primary btn-sm me-2">Presentation</a>
-					<a href="bib/con2da.bib" download="con2da.bib" class="btn btn-outline-secondary btn-sm">BibTex</a>
-
-                  </div>
-                </div>
-                
-                <div class="conference-item mb-4">
-                  <strong>Astroinformatics 2019:</strong> Best Student Paper Award - Caltech, Pasadena, CA, USA
-                  <div class="mt-2">
-                    <p class="mb-2"><em>"Matching Embeddings for Domain Adaptation"</em></p>
-                    <small class="text-muted">Manuel Pérez-Carrasco, Guillermo Cabrera-Vives, Pavlos Protopapas</small>
-                    <div class="mt-2">
-                      <a href="https://www.youtube.com/watch?v=se5B7w-Tfco" target="_blank" class="btn btn-outline-primary btn-sm">Watch Presentation</a>
-                    </div>
-                  </div>
-                </div>
-                
-                <div class="conference-item mb-4">
-                  <strong>ComputeFest 2019:</strong> Trainer - Harvard University, Boston, MA, USA
-                  <div class="mt-2">
-                    <a href="https://github.com/Harvard-IACS/2019-computefest" target="_blank" class="btn btn-outline-secondary btn-sm">Repository</a>
-                  </div>
-                </div>
-                
-              </div>
-            </div>
+            <ul class="pub-list">
+              <li><strong>M. Pérez-Carrasco</strong>, C. F. Park, Q. Zhu, R. Di Tella, Z. Ayazpour, G. González Abad, C. Garraffo. "Evaluating Self-Supervised Objectives for Spectroscopic Satellite Embeddings." <em>ICLR 2026 Workshop on Machine Learning for Remote Sensing (ML4RS)</em>. Poster.
+                <small><a href="https://openreview.net/forum?id=vDOfmVF3r6">OpenReview</a></small></li>
+              <li>J. Saavedra-Bastidas, D. Moreno-Cartagena, <strong>M. Pérez-Carrasco</strong>, G. Cabrera-Vives. "Semi-Supervised domain adaptation for multi-band Supernovae classification." <em>XVII Latin American Regional IAU Meeting, RMxAC vol. 60</em>.
+                <small><a href="https://www.astroscu.unam.mx/rmaa/RMxAC..60/PDF/RMxAC..60_jsaavedra-9.pdf">Paper</a></small></li>
+              <li>Finance and Sponsorship Co-Chair, <em>LatinX in AI Workshop, NeurIPS 2024</em>.</li>
+              <li>C. F. Park, M. Nasr, <strong>M. Pérez-Carrasco</strong>, E. Walker, D. Finkbeiner, C. Garraffo. "Hyperspectral shadow removal with Iterative Logistic Regression and latent Parametric Linear Combination of Gaussians." <em>NeurIPS 2023 Workshop on Tackling Climate Change with Machine Learning</em>. Poster.
+                <small><a href="https://arxiv.org/abs/2312.15386">Paper</a> · <a href="https://neurips.cc/media/PosterPDFs/NeurIPS%202023/76923.png?t=1701715055.9627724">Poster</a> · <a href="bib/logistic_neurips.bib" download="logistic_neurips.bib">BibTeX</a></small></li>
+              <li>D. Moreno-Cartagena, G. Cabrera-Vives, P. Protopapas, C. Donoso-Oliva, <strong>M. Pérez-Carrasco</strong>, M. Cádiz-Leyton. "Positional encodings for light curve transformers: Playing with positions and attention." <em>ICML 2023 Workshop on Machine Learning for Astrophysics</em>. Oral.
+                <small><a href="https://arxiv.org/abs/2308.06404">Paper</a> · <a href="https://icml.cc/virtual/2023/28197">Talk</a> · <a href="bib/transformers_icml.bib" download="transformer_icml.bib">BibTeX</a></small></li>
+              <li><strong>M. Pérez-Carrasco</strong> et al. "Multi-Class Deep SVDD: Anomaly Detection Approach in Astronomy with Distinct Inlier Categories." <em>ICML 2023 Workshop on Machine Learning for Astrophysics</em>. Poster.
+                <small><a href="https://arxiv.org/abs/2308.05011">Paper</a> · <a href="https://icml.cc/media/PosterPDFs/ICML%202023/28161.png?t=1690060216.8595192">Poster</a> · <a href="bib/anomaly_icml.bib" download="clash.bib">BibTeX</a></small></li>
+              <li>G. Cabrera-Vives, C. Bolivar, F. Förster, A. M. Muñoz Arancibia, <strong>M. Pérez-Carrasco</strong>, E. Reyes. "Domain adaptation via minimax entropy for real/bogus classification of astronomical alerts." <em>ICML 2023 Workshop on Machine Learning for Astrophysics</em>. Poster.
+                <small><a href="https://arxiv.org/abs/2308.07538">Paper</a> · <a href="https://icml.cc/media/PosterPDFs/ICML%202023/28173.png?t=1689963014.762162">Poster</a> · <a href="bib/domain_icml.bib" download="domain_icml.bib">BibTeX</a></small></li>
+              <li><strong>M. Pérez-Carrasco</strong>, P. Protopapas, G. Cabrera-Vives. "Con<sup>2</sup>DA: Simplifying Semi-supervised Domain Adaptation by Learning Consistent and Contrastive Feature Representations." <em>NeurIPS 2021 Workshop on Distribution Shifts</em>. Poster.
+                <small><a href="https://arxiv.org/abs/2204.01558">Paper</a> · <a href="https://neurips.cc/virtual/2021/35524">Talk</a> · <a href="bib/con2da.bib" download="con2da.bib">BibTeX</a></small></li>
+              <li><strong>M. Pérez-Carrasco</strong>, G. Cabrera-Vives, P. Protopapas. "Matching Embeddings for Domain Adaptation." <em>Astroinformatics 2019, Caltech, Pasadena, CA, USA</em>. Best Student Paper Award.
+                <small><a href="https://www.youtube.com/watch?v=se5B7w-Tfco" target="_blank">Talk</a></small></li>
+              <li>Trainer, <em>ComputeFest 2019, Harvard University, Boston, MA, USA</em>.
+                <small><a href="https://github.com/Harvard-IACS/2019-computefest" target="_blank">Repository</a></small></li>
+            </ul>
           </div>
           
           <!-- Teaching Section -->
