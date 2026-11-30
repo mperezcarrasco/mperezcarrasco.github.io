@@ -350,6 +350,20 @@
                 </div>
               </div>
 
+              <!-- Project 9: Wildfire Emissions -->
+              <div class="col-md-6 col-lg-4">
+                <div class="project-card">
+                  <img src="images/wildfire.jpg" alt="Wildfire smoke rising over a pine plantation" class="img-fluid w-100 project-img">
+                  <div class="project-overlay">
+                    <h4>Wildfire Emissions from Space</h4>
+                    <p class="mb-0">@Harvard CfA/TUM</p>
+                    <button class="btn btn-outline-light mt-3" data-bs-toggle="modal" data-bs-target="#modalWildfire">
+                      Learn More
+                    </button>
+                  </div>
+                </div>
+              </div>
+
               <!-- Project 3: DeepHub -->
               <div class="col-md-6 col-lg-4">
                 <div class="project-card">
@@ -610,6 +624,36 @@
       </div>
     </div>
   </div>
+
+<!-- Wildfire Emissions Modal -->
+<div class="modal fade project-modal" id="modalWildfire" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-body">
+        <button type="button" class="btn-close float-end" data-bs-dismiss="modal" aria-label="Close"></button>
+
+        <h3 class="modal-title mb-4">Wildfire Emissions from Space</h3>
+        <img src="images/toc_graphic_vector.png" alt="Overview: TROPOMI CO and NO2 retrievals of a Chilean fire plume, compared with GFAS and traced with HYSPLIT" class="img-fluid w-100 project-modal-img rounded mb-4" loading="lazy">
+
+        <div>
+          <span class="badge bg-primary mb-2">@Harvard CfA/TUM (2026)</span>
+          <h4>Satellite-Based CO and NO<sub>x</sub> Emission Estimates from South-Central Chilean Plantation Fires</h4>
+          <p class="text-justify">
+            In January 2026, plantation fires burned more than 45,000 ha in the Biobío region of south-central Chile. These plantations are mostly <em>Pinus radiata</em> and <em>Eucalyptus globulus</em>. To our knowledge, this is the first satellite-based emission estimate for Chilean plantation fires.
+            <br><br>
+            We used Sentinel-5P/TROPOMI observations of the 18 January fire to estimate how much carbon monoxide (CO) and nitrogen oxides (NO<sub>x</sub>) it emitted. For CO we used the Cross-Sectional Flux method: it integrates the extra CO along cuts across the smoke plume and multiplies it by the wind. For NO<sub>x</sub> we fit an Exponentially Modified Gaussian to the NO<sub>2</sub> signal as it decays downwind. A 500-member Monte Carlo ensemble gives the uncertainty. On the peak fire day we find a median CO flux of 1,273 kg/s and a median NO<sub>x</sub> flux of 7,505 g/s.
+            <br><br>
+            We compared these fluxes with the GFAS fire inventory from the Copernicus Atmosphere Monitoring Service. At the satellite overpass hour our CO flux is 21 times higher than GFAS, and our CO:NO<sub>x</sub> ratio is 8.5 to 8.7 times the GFAS ratio. We also ran a HYSPLIT simulation with the retrieved CO flux. The smoke traveled more than 2,000 km north-northwest in 96 hours, along the Chilean coast and over the southeast Pacific.
+          </p>
+          <div class="mt-3">
+            <a href="https://doi.org/10.31223/X5Q812" target="_blank" class="btn btn-outline-primary me-2">Preprint</a>
+            <a href="https://github.com/mperezcarrasco/flux_estimation" target="_blank" class="btn btn-outline-dark">Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- Galaxy Morphologies Modal -->
 <div class="modal fade project-modal" id="modalGalaxy" tabindex="-1" aria-hidden="true">

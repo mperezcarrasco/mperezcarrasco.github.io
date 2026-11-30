@@ -65,7 +65,7 @@ Each page includes:
 **Editing Content**: Since there's no build process, directly edit HTML files. Changes are immediately visible when files are served.
 
 **Adding New Projects**:
-1. Add the project card to the matching domain section of index.html and give it one `.method-tag` (Computer Vision / Time Series / NLP)
+1. Add the project card to the matching domain section of index.html and give it one `.method-tag` (Computer Vision / Time Series / NLP) when an ML subject applies; non-ML work (e.g. Wildfire Emissions) has no tag
 2. Create corresponding modal with project details
 3. Add project image to `/images/` directory
 4. Update modal IDs to maintain uniqueness
