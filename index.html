@@ -212,6 +212,29 @@
     .project-card:hover .project-overlay {
       background: rgba(0, 123, 255, 0.9);
     }
+
+    /* Project domain sections and ML-subject tags */
+    .section-header {
+      color: var(--dark-color);
+      border-left: 4px solid var(--primary-color);
+      padding-left: 0.75rem;
+      margin: 3rem 0 1.5rem;
+    }
+
+    .section-header:first-of-type {
+      margin-top: 0;
+    }
+
+    .method-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.15rem 0.6rem;
+      border-radius: 30px;
+      background-color: rgba(255, 255, 255, 0.9);
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
     
     /* Modal Styles */
     .project-modal .modal-content {
@@ -307,6 +330,8 @@
         <section class="py-5">
           <div class="container">
             <h2 class="text-center mb-5">Selected Projects</h2>
+
+            <h3 class="section-header">Environmental Remote Sensing</h3>
             
             <div class="row g-4">
 
@@ -315,6 +340,7 @@
                 <div class="project-card">
                   <img src="images/methanesat.jpg" alt="Methane Detection" class="img-fluid w-100 project-img">
                   <div class="project-overlay">
+                    <span class="method-tag">Computer Vision</span>
                     <h4>Methane Detection</h4>
                     <p class="mb-0">@Harvard CfA / EDF</p>
                     <a href="methanesat/index.html" class="btn btn-outline-light mt-3">
@@ -329,6 +355,7 @@
                 <div class="project-card">
                   <img src="images/arauco-predio.png" alt="DeepHub" class="img-fluid w-100 project-img">
                   <div class="project-overlay">
+                    <span class="method-tag">Computer Vision</span>
                     <h4>DeepHub</h4>
                     <p class="mb-0">@UdeC</p>
                     <button class="btn btn-outline-light mt-3" data-bs-toggle="modal" data-bs-target="#modalDeepHub">
@@ -339,11 +366,16 @@
               </div>
 
               
+            </div>
+
+            <h3 class="section-header">Astronomy &amp; Astrophysics</h3>
+            <div class="row g-4">
               <!-- Project 2: Anomaly Detection -->
               <div class="col-md-6 col-lg-4">
                 <div class="project-card">
                   <img src="images/alerce-photo.jpg" alt="Anomaly Detection" class="img-fluid w-100 project-img">
                   <div class="project-overlay">
+                    <span class="method-tag">Time Series</span>
                     <h4>Anomaly Detection</h4>
                     <p class="mb-0">@ALeRCE</p>
                     <button class="btn btn-outline-light mt-3" data-bs-toggle="modal" data-bs-target="#modalAlerce">
@@ -354,11 +386,30 @@
               </div>
 
 
+              <!-- Project 4: Galaxy Morphologies -->
+              <div class="col-md-6 col-lg-4">
+                <div class="project-card">
+                  <img src="images/cluster.jpeg" alt="Galaxy Morphologies" class="img-fluid w-100 project-img">
+                  <div class="project-overlay">
+                    <span class="method-tag">Computer Vision</span>
+                    <h4>Galaxy Morphologies</h4>
+                    <p class="mb-0">@UdeC/Harvard U.</p>
+                    <button class="btn btn-outline-light mt-3" data-bs-toggle="modal" data-bs-target="#modalGalaxy">
+                      Learn More
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="section-header">Machine Learning Methods</h3>
+            <div class="row g-4">
               <!-- Project 1: Domain Adaptation -->
               <div class="col-md-6 col-lg-4">
                 <div class="project-card">
                   <img src="images/da.jpg" alt="Domain Adaptation" class="img-fluid w-100 project-img">
                   <div class="project-overlay">
+                    <span class="method-tag">Computer Vision</span>
                     <h4>Domain Adaptation</h4>
                     <p class="mb-0">@UdeC/Harvard IACS</p>
                     <button class="btn btn-outline-light mt-3" data-bs-toggle="modal" data-bs-target="#modalDA">
@@ -368,39 +419,18 @@
                 </div>
               </div>
               
-              <!-- Project 4: Galaxy Morphologies -->
-              <div class="col-md-6 col-lg-4">
-                <div class="project-card">
-                  <img src="images/cluster.jpeg" alt="Galaxy Morphologies" class="img-fluid w-100 project-img">
-                  <div class="project-overlay">
-                    <h4>Galaxy Morphologies</h4>
-                    <p class="mb-0">@UdeC/Harvard U.</p>
-                    <button class="btn btn-outline-light mt-3" data-bs-toggle="modal" data-bs-target="#modalGalaxy">
-                      Learn More
-                    </button>
-                  </div>
-                </div>
-              </div>
               
-              <!-- Project 7: Chilean Constitution -->
-              <div class="col-md-6 col-lg-4">
-                <div class="project-card">
-                  <img src="images/constitucion.jpeg" alt="Chilean Constitution" class="img-fluid w-100 project-img">
-                  <div class="project-overlay">
-                    <h4>Chilean Constitution</h4>
-                    <p class="mb-0">@UDS</p>
-                    <button class="btn btn-outline-light mt-3" data-bs-toggle="modal" data-bs-target="#modalConstitution">
-                      Learn More
-                    </button>
-                  </div>
-                </div>
-              </div>
 
+            </div>
+
+            <h3 class="section-header">Applied AI (Industry &amp; Society)</h3>
+            <div class="row g-4">
               <!-- Project 5: Predictive Maintenance -->
               <div class="col-md-6 col-lg-4">
                 <div class="project-card">
                   <img src="images/predictive_mantainance.png" alt="Predictive Maintenance" class="img-fluid w-100 project-img">
                   <div class="project-overlay">
+                    <span class="method-tag">Time Series</span>
                     <h4>Predictive Maintenance</h4>
                     <p class="mb-0">@CMPC</p>
                     <button class="btn btn-outline-light mt-3" data-bs-toggle="modal" data-bs-target="#modalPredictive">
@@ -415,9 +445,25 @@
                 <div class="project-card">
                   <img src="images/device.jpg" alt="Wearables" class="img-fluid w-100 project-img">
                   <div class="project-overlay">
+                    <span class="method-tag">Time Series</span>
                     <h4>Wearables</h4>
                     <p class="mb-0">@Biomedical Lab, UdeC</p>
                     <button class="btn btn-outline-light mt-3" data-bs-toggle="modal" data-bs-target="#modalWearable">
+                      Learn More
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project 7: Chilean Constitution -->
+              <div class="col-md-6 col-lg-4">
+                <div class="project-card">
+                  <img src="images/constitucion.jpeg" alt="Chilean Constitution" class="img-fluid w-100 project-img">
+                  <div class="project-overlay">
+                    <span class="method-tag">NLP</span>
+                    <h4>Chilean Constitution</h4>
+                    <p class="mb-0">@UDS</p>
+                    <button class="btn btn-outline-light mt-3" data-bs-toggle="modal" data-bs-target="#modalConstitution">
                       Learn More
                     </button>
                   </div>
