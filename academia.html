@@ -3,557 +3,241 @@
 <head>
   <title>Manuel Pérez Carrasco - Academia</title>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Academic profile of Manuel Pérez Carrasco - Publications, teaching experience, and research work.">
   <meta name="author" content="Manuel Pérez Carrasco">
-  
+
   <!-- Open Graph / Social Media Meta Tags -->
   <meta property="og:title" content="Manuel Pérez Carrasco - Academia">
   <meta property="og:description" content="Learn about Manuel's academic contributions, publications, and teaching experience.">
   <meta property="og:type" content="website">
-  
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-  
-  <!-- Font Awesome for icons -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  
-  <!-- Google Font - Single font instead of multiple -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <style>
-    :root {
-      --primary-color: #004A87;
-      --secondary-color: #6c757d;
-      --dark-color: #343a40;
-      --light-color: #f8f9fa;
-      --transition: all 0.3s ease-in-out;
-    }
-    
-    body {
-      font-family: 'Poppins', sans-serif;
-      color: #333;
-      line-height: 1.6;
-      background-color: #f9f9f9;
-    }
-    
-    /* Sidebar Styles */
-    #sidebar {
-      min-height: 100vh;
-      background-color: var(--light-color);
-      position: fixed;
-      padding: 2rem;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-      z-index: 1000;
-    }
-    
-    #sidebar .nav-link {
-      color: var(--dark-color);
-      padding: 0.5rem 0;
-      transition: var(--transition);
-    }
-    
-    #sidebar .nav-link:hover, 
-    #sidebar .nav-link.active {
-      color: var(--primary-color);
-      transform: translateX(5px);
-    }
-    
-    .social-links {
-      margin-top: 2rem;
-    }
-    
-    .social-links a {
-      color: var(--dark-color);
-      font-size: 1.5rem;
-      margin-right: 1rem;
-      transition: var(--transition);
-    }
-    
-    .social-links a:hover {
-      color: var(--primary-color);
-      transform: scale(1.2);
-    }
-    
-    /* Main Content */
-    #main-content {
-      margin-left: 280px;
-    }
-    
-    /* Organizations Logo Section */
-    .organizations {
-      background-color: white;
-      border-radius: 10px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-      padding: 2rem 0;
-      margin-bottom: 3rem;
-    }
-    
-    .org-logo {
-      height: 80px;
-      width: auto;
-      object-fit: contain;
-      filter: grayscale(30%);
-      opacity: 0.8;
-      transition: var(--transition);
-    }
-    
-    .org-logo:hover {
-      filter: grayscale(0%);
-      opacity: 1;
-      transform: scale(1.05);
-    }
-    
-    /* Academic Content Sections */
-    .academic-section {
-      background-color: white;
-      border-radius: 10px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-      padding: 3rem;
-      margin-bottom: 3rem;
-    }
-    
-    .section-title {
-      position: relative;
-      margin-bottom: 2rem;
-      color: var(--dark-color);
-      font-weight: 600;
-    }
-    
-    .section-title::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -10px;
-      width: 50px;
-      height: 3px;
-      background-color: var(--primary-color);
-    }
-    
-    .degree-title {
-      font-weight: 500;
-      color: var(--dark-color);
-      margin-bottom: 1rem;
-    }
-    
-    .year-badge {
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
-      border-radius: 30px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      background-color: var(--primary-color);
-      color: white;
-      margin-bottom: 1rem;
-    }
-    
-    .pub-group {
-      font-weight: 600;
-      margin: 1.5rem 0 0.75rem;
-    }
-    
-    .pub-list {
-      padding-left: 1.25rem;
-    }
-    
-    .pub-list li {
-      margin-bottom: 0.6rem;
-      font-size: 0.95rem;
-    }
-    
-    .pub-list small a {
-      text-decoration: none;
-    }
-    
-    
-    .btn-sm {
-      padding: 0.25rem 0.5rem;
-      font-size: 0.85rem;
-    }
-    
-    .teaching-card {
-      background-color: rgba(0,0,0,0.02);
-      border-radius: 8px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-      transition: var(--transition);
-    }
-    
-    .teaching-card:hover {
-      background-color: rgba(0,0,0,0.04);
-      transform: translateY(-5px);
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    }
-    
-    .teaching-title {
-      font-weight: 500;
-      margin-bottom: 0.5rem;
-    }
-    
-    .teaching-location {
-      font-size: 0.9rem;
-      color: var(--secondary-color);
-      margin-bottom: 0.5rem;
-    }
-    
-    .teaching-role {
-      font-weight: 500;
-      color: var(--primary-color);
-      margin-bottom: 0.75rem;
-      display: inline-block;
-    }
-    
-    .thesis-img {
-      max-width: 100%;
-      border-radius: 10px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-      margin: 2rem 0;
-    }
-    
-    /* Footer */
-    .footer {
-      background-color: var(--dark-color);
-      color: white;
-      padding: 3rem 0;
-    }
-    
-    .footer a {
-      color: #fff;
-      text-decoration: none;
-      transition: var(--transition);
-    }
-    
-    .footer a:hover {
-      color: var(--primary-color);
-    }
-    
-    /* Mobile Styles */
-    @media (max-width: 992px) {
-      #sidebar {
-        min-height: auto;
-        position: static;
-        box-shadow: none;
-        padding: 1rem;
-        text-align: center;
-      }
-      
-      #main-content {
-        margin-left: 0;
-      }
-      
-      .academic-section {
-        padding: 2rem;
-      }
-      
-      .mobile-menu {
-        position: fixed;
-        top: 1rem;
-        right: 1rem;
-        z-index: 1001;
-        background: white;
-        border-radius: 50%;
-        width: 50px;
-        height: 50px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-      }
-      
-      .collapse:not(.show) {
-        display: none;
-      }
-      
-      .org-logo {
-        height: 60px;
-        margin-bottom: 1rem;
-      }
-    }
-  </style>
+
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+  <link href="css/site.css" rel="stylesheet">
 </head>
-
 <body>
-  <!-- Mobile Navbar -->
-  <div class="mobile-navbar d-lg-none">
-    <h3 class="mb-0">Manuel.</h3>
-    <button class="btn" type="button" id="toggleSidebar">
-      <i class="fas fa-bars"></i>
-    </button>
-  </div>
-  
-  <!-- Overlay for mobile menu -->
-  <div class="overlay" id="sidebarOverlay"></div>
+  <div class="layout">
+    <aside class="sidebar">
+      <img class="portrait" src="images/author.jpeg" alt="Manuel Pérez-Carrasco">
+      <h1>Manuel Pérez-Carrasco</h1>
+      <p>PhD student in Environmental Sensing and Modeling at the Technical University of Munich.</p>
+      <nav aria-label="Main">
+        <a href="index.html">Projects</a>
+        <a href="academia.html" aria-current="page">Academia</a>
+        <a href="industry.html">Industry</a>
+        <a href="about.html">About me</a>
+        <a href="CV/CVManuel.pdf" download="Perez-Carrasco-CV.pdf">CV</a>
+        <a href="mailto:m.perez-carrasco@tum.de">Contact</a>
+      </nav>
+      <nav class="profiles" aria-label="Profiles">
+        <a href="https://github.com/mperezcarrasco">GitHub</a>
+        <a href="https://www.linkedin.com/in/manuel-ignacio-p%C3%A9rez-carrasco-80963b142/">LinkedIn</a>
+      </nav>
+    </aside>
 
-  <div class="container-fluid">
-    <div class="row">
-      <!-- Sidebar -->
-      <div class="col-lg-3 px-0">
-        <div id="sidebar" class="collapse d-lg-block" id="sidebarContent">
-          <h1 class="fw-bold mb-4">Manuel</h1>
-          <nav>
-            <ul class="nav flex-column">
-              <li class="nav-item"><a class="nav-link" href="index.html">Projects</a></li>
-              <li class="nav-item"><a class="nav-link active" href="academia.html">Academia</a></li>
-              <li class="nav-item"><a class="nav-link" href="industry.html">Industry</a></li>
-              <li class="nav-item"><a class="nav-link" href="about.html">About me</a></li>
-              <li class="nav-item"><a class="nav-link" href="CV/CVManuel.pdf" download="Perez-Carrasco-CV.pdf">CV</a></li>
-              <li class="nav-item"><a class="nav-link" href="mailto:ma.ignacioperezc@gmail.com">Contact</a></li>
-            </ul>
-          </nav>
-          
-          <div class="social-links">
-            <a href="https://github.com/mperezcarrasco" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/manuel-ignacio-p%C3%A9rez-carrasco-80963b142/" target="_blank"><i class="fab fa-linkedin"></i></a>
+    <main>
+      <p class="lead">Publications, teaching and education</p>
+      <p class="scholar"><a href="https://scholar.google.com/citations?user=FItn--MAAAAJ&amp;hl=en&amp;authuser=1">Google Scholar profile</a></p>
+      <h2 id="preprints">Preprints</h2>
+      <div class="entry">
+        <span>2026</span>
+        <div><b>Plume Segmentation from MethaneSAT with Cross-Sensor Transfer Learning and Physics-Informed Postprocessing</b><span><strong>M. Pérez-Carrasco</strong> et al.</span><span><em>arXiv preprint</em>, 2026</span></div>
+        <div class="links"><a href="https://arxiv.org/abs/2605.24273">Preprint</a></div>
+      </div>
+      <div class="entry">
+        <span>2026</span>
+        <div><b>Satellite-Based CO and NO<sub>x</sub> Emission Estimates from South-Central Chilean Plantation Fires</b><span><strong>M. Pérez-Carrasco</strong>, Q. Zhu, C. Garraffo, X. Liu, J. Chen</span><span><em>EarthArXiv preprint</em>, 2026</span></div>
+        <div class="links"><a href="https://doi.org/10.31223/X5Q812">Preprint</a></div>
+      </div>
+      <h2 id="publications">Publications</h2>
+      <div class="entry">
+        <span>2026</span>
+        <div><b>Deep Learning for Clouds and Cloud Shadow Segmentation in Methane Satellite and Airborne Imaging Spectroscopy</b><span><strong>M. Pérez-Carrasco</strong> et al.</span><span><em>IEEE Transactions on Geoscience and Remote Sensing</em>, 64, 2026</span></div>
+        <div class="links"><a href="https://doi.org/10.1109/TGRS.2026.3672371">Paper</a> · <a href="https://arxiv.org/abs/2509.19665">Preprint</a> · <a href="https://doi.org/10.7910/DVN/IKLZOJ">Data &amp; Code</a> · <a href="bib/msat_cs.bib">BibTeX</a></div>
+      </div>
+      <div class="entry">
+        <span>2026</span>
+        <div><b>Automatic methane plume masking based on wavelet transform image processing: application to MethaneAIR and MethaneSAT data</b><span>Z. Zhang et al.</span><span><em>Atmospheric Measurement Techniques</em>, 19, 4637–4651, 2026</span></div>
+        <div class="links"><a href="https://amt.copernicus.org/articles/19/4637/2026/">Paper</a> · <a href="https://amt.copernicus.org/articles/19/4637/2026/amt-19-4637-2026.bib">BibTeX</a></div>
+      </div>
+      <div class="entry">
+        <span>2023</span>
+        <div><b>Alert Classification for the ALeRCE Broker System: The Anomaly Detector</b><span><strong>M. Pérez-Carrasco</strong> et al.</span><span><em>The Astronomical Journal</em>, 2023</span></div>
+        <div class="links"><a href="https://iopscience.iop.org/article/10.3847/1538-3881/ace0c1/meta">Paper</a> · <a href="https://github.com/mperezcarrasco/AnomalyALeRCE">Code</a> · <a href="bib/anomaly.bib">BibTeX</a></div>
+      </div>
+      <div class="entry">
+        <span>2022</span>
+        <div><b>Precision silviculture: use of UAVs and comparison of deep learning models for the identification and segmentation of tree crowns in pine crops</b><span><strong>M. Pérez-Carrasco</strong>, B. Karelovic, R. Molina, R. Saavedra-Passache, P. Cerulo, G. Cabrera-Vives</span><span><em>International Journal of Digital Earth</em>, 2022</span></div>
+        <div class="links"><a href="https://www.tandfonline.com/doi/full/10.1080/17538947.2022.2152882">Paper</a> · <a href="bib/deephub.bib" download="deephub.bib">BibTeX</a></div>
+      </div>
+      <div class="entry">
+        <span>2021</span>
+        <div><b>Searching for Changing-state AGNs in Massive Data Sets. I. Applying Deep Learning and Anomaly-detection Techniques to Find AGNs with Anomalous Variability Behaviors</b><span>P. Sánchez-Sáez et al.</span><span><em>The Astronomical Journal</em>, 2021</span></div>
+        <div class="links"><a href="https://iopscience.iop.org/article/10.3847/1538-3881/ac1426/meta">Paper</a> · <a href="bib/agn.bib" download="alerce.bib">BibTeX</a></div>
+      </div>
+      <div class="entry">
+        <span>2021</span>
+        <div><b>The Automatic Learning for the Rapid Classification of Events (ALeRCE) Alert Broker</b><span>F. Förster et al.</span><span><em>The Astronomical Journal</em>, 2021</span></div>
+        <div class="links"><a href="https://iopscience.iop.org/article/10.3847/1538-3881/abe9bc/meta">Paper</a> · <a href="https://github.com/alercebroker">Code</a> · <a href="bib/alerce.bib" download="alerce.bib">BibTeX</a></div>
+      </div>
+      <div class="entry">
+        <span>2019</span>
+        <div><b>Multiband galaxy morphologies for CLASH: a convolutional neural network transferred from CANDELS</b><span><strong>M. Pérez-Carrasco</strong>, G. Cabrera-Vives, M. Martinez-Marín, P. Cerulo, R. Demarco, P. Protopapas, J. Godoy, M. Huertas-Company</span><span><em>Publications of the Astronomical Society of the Pacific</em>, 2019</span></div>
+        <div class="links"><a href="https://iopscience.iop.org/article/10.1088/1538-3873/aaeeb4">Paper</a> · <a href="https://github.com/mperezcarrasco/CLASH">Code</a> · <a href="bib/clash.bib" download="clash.bib">BibTeX</a></div>
+      </div>
+      <h2 id="conferences">Conference Contributions</h2>
+      <div class="entry">
+        <span>2026</span>
+        <div><b>Evaluating Self-Supervised Objectives for Spectroscopic Satellite Embeddings</b><span><strong>M. Pérez-Carrasco</strong>, C. F. Park, Q. Zhu, R. Di Tella, Z. Ayazpour, G. González Abad, C. Garraffo</span><span><em>ICLR 2026 Workshop on Machine Learning for Remote Sensing (ML4RS)</em>. Poster</span></div>
+        <div class="links"><a href="https://openreview.net/forum?id=vDOfmVF3r6">OpenReview</a> · <a href="https://drive.google.com/file/d/1c-9MQdVe9rDBsGpZgY-k0qtL-StRf9RH/view?usp=sharing">Poster</a></div>
+      </div>
+      <div class="entry">
+        <span>2025</span>
+        <div><b>Spectral Channel Attention Network: A Method for Hyperspectral Semantic Segmentation of Cloud and Shadows</b><span><strong>M. Pérez-Carrasco</strong> et al.</span><span><em>NeurIPS 2025 Workshop on Tackling Climate Change with Machine Learning</em>. Poster</span></div>
+        <div class="links"><a href="https://s3.us-east-1.amazonaws.com/climate-change-ai/papers/neurips2025/38/paper.pdf">Paper</a> · <a href="https://ccai-papers.s3.us-east-1.amazonaws.com/neurips2025/38/poster.pdf">Poster</a></div>
+      </div>
+      <div class="entry">
+        <span></span>
+        <div><b>Semi-Supervised domain adaptation for multi-band Supernovae classification</b><span>J. Saavedra-Bastidas, D. Moreno-Cartagena, <strong>M. Pérez-Carrasco</strong>, G. Cabrera-Vives</span><span><em>XVII Latin American Regional IAU Meeting, RMxAC vol. 60</em></span></div>
+        <div class="links"><a href="https://www.astroscu.unam.mx/rmaa/RMxAC..60/PDF/RMxAC..60_jsaavedra-9.pdf">Paper</a></div>
+      </div>
+      <div class="entry">
+        <span>2024</span>
+        <div><b>Finance and Sponsorship Co-Chair, <em>LatinX in AI Workshop, NeurIPS 2024</em></b></div>
+        <div class="links"></div>
+      </div>
+      <div class="entry">
+        <span>2023</span>
+        <div><b>Hyperspectral shadow removal with Iterative Logistic Regression and latent Parametric Linear Combination of Gaussians</b><span>C. F. Park, M. Nasr, <strong>M. Pérez-Carrasco</strong>, E. Walker, D. Finkbeiner, C. Garraffo</span><span><em>NeurIPS 2023 Workshop on Tackling Climate Change with Machine Learning</em>. Poster</span></div>
+        <div class="links"><a href="https://arxiv.org/abs/2312.15386">Paper</a> · <a href="https://neurips.cc/media/PosterPDFs/NeurIPS%202023/76923.png?t=1701715055.9627724">Poster</a> · <a href="bib/logistic_neurips.bib" download="logistic_neurips.bib">BibTeX</a></div>
+      </div>
+      <div class="entry">
+        <span>2023</span>
+        <div><b>Positional encodings for light curve transformers: Playing with positions and attention</b><span>D. Moreno-Cartagena, G. Cabrera-Vives, P. Protopapas, C. Donoso-Oliva, <strong>M. Pérez-Carrasco</strong>, M. Cádiz-Leyton</span><span><em>ICML 2023 Workshop on Machine Learning for Astrophysics</em>. Oral</span></div>
+        <div class="links"><a href="https://arxiv.org/abs/2308.06404">Paper</a> · <a href="https://icml.cc/virtual/2023/28197">Talk</a> · <a href="bib/transformers_icml.bib" download="transformer_icml.bib">BibTeX</a></div>
+      </div>
+      <div class="entry">
+        <span>2023</span>
+        <div><b>Multi-Class Deep SVDD: Anomaly Detection Approach in Astronomy with Distinct Inlier Categories</b><span><strong>M. Pérez-Carrasco</strong> et al.</span><span><em>ICML 2023 Workshop on Machine Learning for Astrophysics</em>. Poster</span></div>
+        <div class="links"><a href="https://arxiv.org/abs/2308.05011">Paper</a> · <a href="https://icml.cc/media/PosterPDFs/ICML%202023/28161.png?t=1690060216.8595192">Poster</a> · <a href="bib/anomaly_icml.bib" download="clash.bib">BibTeX</a></div>
+      </div>
+      <div class="entry">
+        <span>2023</span>
+        <div><b>Domain adaptation via minimax entropy for real/bogus classification of astronomical alerts</b><span>G. Cabrera-Vives, C. Bolivar, F. Förster, A. M. Muñoz Arancibia, <strong>M. Pérez-Carrasco</strong>, E. Reyes</span><span><em>ICML 2023 Workshop on Machine Learning for Astrophysics</em>. Poster</span></div>
+        <div class="links"><a href="https://arxiv.org/abs/2308.07538">Paper</a> · <a href="https://icml.cc/media/PosterPDFs/ICML%202023/28173.png?t=1689963014.762162">Poster</a> · <a href="bib/domain_icml.bib" download="domain_icml.bib">BibTeX</a></div>
+      </div>
+      <div class="entry">
+        <span>2021</span>
+        <div><b>Con<sup>2</sup>DA: Simplifying Semi-supervised Domain Adaptation by Learning Consistent and Contrastive Feature Representations</b><span><strong>M. Pérez-Carrasco</strong>, P. Protopapas, G. Cabrera-Vives</span><span><em>NeurIPS 2021 Workshop on Distribution Shifts</em>. Poster</span></div>
+        <div class="links"><a href="https://arxiv.org/abs/2204.01558">Paper</a> · <a href="https://neurips.cc/virtual/2021/35524">Talk</a> · <a href="bib/con2da.bib" download="con2da.bib">BibTeX</a></div>
+      </div>
+      <div class="entry">
+        <span>2019</span>
+        <div><b>Matching Embeddings for Domain Adaptation</b><span><strong>M. Pérez-Carrasco</strong>, G. Cabrera-Vives, P. Protopapas</span><span><em>Astroinformatics 2019, Caltech, Pasadena, CA, USA</em>. Best Student Paper Award</span></div>
+        <div class="links"><a href="https://www.youtube.com/watch?v=se5B7w-Tfco" target="_blank">Talk</a></div>
+      </div>
+      <div class="entry">
+        <span>2019</span>
+        <div><b>Trainer, <em>ComputeFest 2019, Harvard University, Boston, MA, USA</em></b></div>
+        <div class="links"><a href="https://github.com/Harvard-IACS/2019-computefest" target="_blank">Repository</a></div>
+      </div>
+      <h2 id="teaching">Teaching Experience</h2>
+      <div class="wide-dates">
+        <p class="place">University of Concepción, Chile</p>
+        <div class="entry">
+          <span>2024‑2</span>
+          <div>
+            <b>Data Analysis</b><span>School of Engineering Department</span>
+            <p>Designed curriculum, lectures, assessments, laboratories, and homework for audiences of ~40 students.</p>
           </div>
+          <div class="links"><span>Lecturer</span></div>
+        </div>
+        <div class="entry">
+          <span>2022‑1, 2023‑1, 2024‑1</span>
+          <div>
+            <b>Deep Learning</b><span>School of Engineering Department</span>
+            <p>Co-taught with Professor Guillermo Cabrera. Co-designed curriculum, lectures, assessments, laboratories, and homework for audiences of ~30 students.</p>
+          </div>
+          <div class="links"><span>Lecturer</span></div>
+        </div>
+        <div class="entry">
+          <span>2021‑2, 2022‑2</span>
+          <div>
+            <b>Introduction to Data Science</b><span>School of Engineering Department</span>
+            <p>Co-taught with Professor Guillermo Cabrera. Responsible for designing lectures, assessments, laboratories, and homework for audiences of ~30 students.</p>
+          </div>
+          <div class="links"><span>Lecturer</span></div>
+        </div>
+        <div class="entry">
+          <span>2020‑1</span>
+          <div>
+            <b>Advanced Topics in Machine Learning</b><span>Department of Industrial Engineering</span>
+            <p>Co-taught with Professor Rodrigo de la Fuente. This elective course aimed at graduate and undergraduate students of engineering focused on deep learning fundamentals. The course covered neural network architectures such as MLP, CNN, and RNN, as well as advanced topics like reinforcement learning, representation learning, and deep generative models.</p>
+          </div>
+          <div class="links"><span>Lecturer</span></div>
+        </div>
+        <div class="entry">
+          <span>2019‑2</span>
+          <div>
+            <b>Introduction to Machine Learning</b><span>Department of Industrial Engineering</span>
+            <p>Co-taught with Professor Rodrigo de la Fuente. This elective course aimed at undergraduate students covered the basics of machine learning, including supervised learning (Regression, Logistic regression, decision trees, Random Forest, SVM) and unsupervised learning (k-means, PCA).</p>
+          </div>
+          <div class="links"><span>Lecturer</span></div>
+        </div>
+        <div class="entry">
+          <span>2018‑1</span>
+          <div>
+            <b>Machine Learning for Business Intelligence</b><span>Department of Industrial Engineering</span>
+            <p>Responsible for recitations and laboratory sessions. This course mixed classical machine learning with deep learning algorithms, showing how to apply these techniques to large-scale industry problems.</p>
+          </div>
+          <div class="links"><span>Teaching Assistant</span></div>
+        </div>
+        <div class="entry">
+          <span>2017‑2</span>
+          <div>
+            <b>System Modelling</b><span>Department of Industrial Engineering</span>
+            <p>Responsible for recitations. This mandatory course for 2nd year Industrial Engineering students taught mathematical modeling and solving basic operation research problems using linear programming.</p>
+          </div>
+          <div class="links"><span>Teaching Assistant</span></div>
+        </div>
+        <p class="place">Harvard University, Cambridge, MA, USA</p>
+        <div class="entry">
+          <span>2019‑1</span>
+          <div>
+            <b>Data Science 2: Advanced Topics in Data Science</b><span>Institute for Applied Computational Sciences</span>
+            <p>Served as teaching fellow for this mandatory course of the Master in Data Science program. Responsible for office hours, grading, and guiding student projects. The course covered advanced methods for data wrangling, data visualization, deep neural networks, and statistical modeling.</p>
+          </div>
+          <div class="links"><span>Teaching Fellow</span></div>
         </div>
       </div>
-      
-      <!-- Main Content -->
-      <div id="main-content" class="col-lg-9 px-0">
-        <!-- Organizations -->
-        <div class="organizations py-4">
-          <div class="container">
-            <div class="row justify-content-center align-items-center">
-              <div class="col-6 col-md-3 text-center mb-md-0">
-                <a href="https://scholar.google.com/citations?user=FItn--MAAAAJ&hl=en&authuser=1" target="_blank">
-                  <img src="images/scholar.png" alt="University of Concepción" class="org-logo" loading="lazy">
-                </a>
-              </div>
-            </div>
+      <h2 id="education">Education</h2>
+      <div class="wide-dates">
+        <div class="entry">
+          <span>Mar. 2017 – Oct. 2019</span>
+          <div>
+            <b>MSc. Computer Science</b><span>University of Concepción</span>
+            <ul>
+              <li>Thesis: "Semi-supervised Adversarial Variational Domain Adaptation for Image Classification" (Perfect 7.0/7.0 Grade)</li>
+              <li>Research work received best student paper award at Astroinformatics 2019 conference, Caltech</li>
+            </ul>
           </div>
+          <div class="links"><span>GPA: 6.1/7.0</span></div>
         </div>
-        
-        <div class="container">
-          <!-- Publications Section -->
-          <div class="academic-section" id="publications">
-            <h2 class="section-title">Publications</h2>
-
-            <h5 class="pub-group">Journal articles</h5>
-            <ul class="pub-list">
-              <li><strong>M. Pérez-Carrasco</strong> et al. "Deep Learning for Clouds and Cloud Shadow Segmentation in Methane Satellite and Airborne Imaging Spectroscopy." <em>IEEE Transactions on Geoscience and Remote Sensing</em>, 64, 2026.
-                <small><a href="https://doi.org/10.1109/TGRS.2026.3672371">Paper</a> · <a href="https://arxiv.org/abs/2509.19665">Preprint</a> · <a href="https://doi.org/10.7910/DVN/IKLZOJ">Data &amp; Code</a> · <a href="bib/msat_cs.bib">BibTeX</a></small></li>
-              <li>Z. Zhang et al. "Automatic methane plume masking based on wavelet transform image processing: application to MethaneAIR and MethaneSAT data." <em>Atmospheric Measurement Techniques</em>, 19, 4637–4651, 2026.
-                <small><a href="https://amt.copernicus.org/articles/19/4637/2026/">Paper</a> · <a href="https://amt.copernicus.org/articles/19/4637/2026/amt-19-4637-2026.bib">BibTeX</a></small></li>
-
-              <li><strong>M. Pérez-Carrasco</strong> et al. "Alert Classification for the ALeRCE Broker System: The Anomaly Detector." <em>The Astronomical Journal</em>, 2023.
-                <small><a href="https://iopscience.iop.org/article/10.3847/1538-3881/ace0c1/meta">Paper</a> · <a href="https://github.com/mperezcarrasco/AnomalyALeRCE">Code</a> · <a href="bib/anomaly.bib">BibTeX</a></small></li>
-            
-              <li><strong>M. Pérez-Carrasco</strong>, B. Karelovic, R. Molina, R. Saavedra-Passache, P. Cerulo, G. Cabrera-Vives. "Precision silviculture: use of UAVs and comparison of deep learning models for the identification and segmentation of tree crowns in pine crops." <em>International Journal of Digital Earth</em>, 2022.
-                <small><a href="https://www.tandfonline.com/doi/full/10.1080/17538947.2022.2152882">Paper</a> · <a href="bib/deephub.bib" download="deephub.bib">BibTeX</a></small></li>
-            
-              <li>P. Sánchez-Sáez et al. "Searching for Changing-state AGNs in Massive Data Sets. I. Applying Deep Learning and Anomaly-detection Techniques to Find AGNs with Anomalous Variability Behaviors." <em>The Astronomical Journal</em>, 2021.
-                <small><a href="https://iopscience.iop.org/article/10.3847/1538-3881/ac1426/meta">Paper</a> · <a href="bib/agn.bib" download="alerce.bib">BibTeX</a></small></li>
-            
-              <li>F. Förster et al. "The Automatic Learning for the Rapid Classification of Events (ALeRCE) Alert Broker." <em>The Astronomical Journal</em>, 2021.
-                <small><a href="https://iopscience.iop.org/article/10.3847/1538-3881/abe9bc/meta">Paper</a> · <a href="https://github.com/alercebroker">Code</a> · <a href="bib/alerce.bib" download="alerce.bib">BibTeX</a></small></li>
-            
-              <li><strong>M. Pérez-Carrasco</strong>, G. Cabrera-Vives, M. Martinez-Marín, P. Cerulo, R. Demarco, P. Protopapas, J. Godoy, M. Huertas-Company. "Multiband galaxy morphologies for CLASH: a convolutional neural network transferred from CANDELS." <em>Publications of the Astronomical Society of the Pacific</em>, 2019.
-                <small><a href="https://iopscience.iop.org/article/10.1088/1538-3873/aaeeb4">Paper</a> · <a href="https://github.com/mperezcarrasco/CLASH">Code</a> · <a href="bib/clash.bib" download="clash.bib">BibTeX</a></small></li>
-            </ul>
-
-            <h5 class="pub-group">Preprints</h5>
-            <ul class="pub-list">
-              <li><strong>M. Pérez-Carrasco</strong> et al. "Plume Segmentation from MethaneSAT with Cross-Sensor Transfer Learning and Physics-Informed Postprocessing." <em>arXiv preprint</em>, 2026.
-                <small><a href="https://arxiv.org/abs/2605.24273">Preprint</a></small></li>
-              <li><strong>M. Pérez-Carrasco</strong>, Q. Zhu, C. Garraffo, X. Liu, J. Chen. "Satellite-Based CO and NO<sub>x</sub> Emission Estimates from South-Central Chilean Plantation Fires." <em>EarthArXiv preprint</em>, 2026.
-                <small><a href="https://doi.org/10.31223/X5Q812">Preprint</a></small></li>
+        <div class="entry">
+          <span>Mar. 2013 – Sep. 2018</span>
+          <div>
+            <b>B.S. Industrial Engineering</b><span>University of Concepción</span>
+            <ul>
+              <li>Undergraduate honor research thesis published in Publications of the Astronomical Society of the Pacific</li>
             </ul>
           </div>
-          
-          <!-- Conference Contributions Section -->
-          <div class="academic-section" id="conferences">
-            <h2 class="section-title">Conference Contributions</h2>
-            
-            <ul class="pub-list">
-              <li><strong>M. Pérez-Carrasco</strong>, C. F. Park, Q. Zhu, R. Di Tella, Z. Ayazpour, G. González Abad, C. Garraffo. "Evaluating Self-Supervised Objectives for Spectroscopic Satellite Embeddings." <em>ICLR 2026 Workshop on Machine Learning for Remote Sensing (ML4RS)</em>. Poster.
-                <small><a href="https://openreview.net/forum?id=vDOfmVF3r6">OpenReview</a> · <a href="https://drive.google.com/file/d/1c-9MQdVe9rDBsGpZgY-k0qtL-StRf9RH/view?usp=sharing">Poster</a></small></li>
-              <li><strong>M. Pérez-Carrasco</strong> et al. "Spectral Channel Attention Network: A Method for Hyperspectral Semantic Segmentation of Cloud and Shadows." <em>NeurIPS 2025 Workshop on Tackling Climate Change with Machine Learning</em>. Poster.
-                <small><a href="https://s3.us-east-1.amazonaws.com/climate-change-ai/papers/neurips2025/38/paper.pdf">Paper</a> · <a href="https://ccai-papers.s3.us-east-1.amazonaws.com/neurips2025/38/poster.pdf">Poster</a></small></li>
-              <li>J. Saavedra-Bastidas, D. Moreno-Cartagena, <strong>M. Pérez-Carrasco</strong>, G. Cabrera-Vives. "Semi-Supervised domain adaptation for multi-band Supernovae classification." <em>XVII Latin American Regional IAU Meeting, RMxAC vol. 60</em>.
-                <small><a href="https://www.astroscu.unam.mx/rmaa/RMxAC..60/PDF/RMxAC..60_jsaavedra-9.pdf">Paper</a></small></li>
-              <li>Finance and Sponsorship Co-Chair, <em>LatinX in AI Workshop, NeurIPS 2024</em>.</li>
-              <li>C. F. Park, M. Nasr, <strong>M. Pérez-Carrasco</strong>, E. Walker, D. Finkbeiner, C. Garraffo. "Hyperspectral shadow removal with Iterative Logistic Regression and latent Parametric Linear Combination of Gaussians." <em>NeurIPS 2023 Workshop on Tackling Climate Change with Machine Learning</em>. Poster.
-                <small><a href="https://arxiv.org/abs/2312.15386">Paper</a> · <a href="https://neurips.cc/media/PosterPDFs/NeurIPS%202023/76923.png?t=1701715055.9627724">Poster</a> · <a href="bib/logistic_neurips.bib" download="logistic_neurips.bib">BibTeX</a></small></li>
-              <li>D. Moreno-Cartagena, G. Cabrera-Vives, P. Protopapas, C. Donoso-Oliva, <strong>M. Pérez-Carrasco</strong>, M. Cádiz-Leyton. "Positional encodings for light curve transformers: Playing with positions and attention." <em>ICML 2023 Workshop on Machine Learning for Astrophysics</em>. Oral.
-                <small><a href="https://arxiv.org/abs/2308.06404">Paper</a> · <a href="https://icml.cc/virtual/2023/28197">Talk</a> · <a href="bib/transformers_icml.bib" download="transformer_icml.bib">BibTeX</a></small></li>
-              <li><strong>M. Pérez-Carrasco</strong> et al. "Multi-Class Deep SVDD: Anomaly Detection Approach in Astronomy with Distinct Inlier Categories." <em>ICML 2023 Workshop on Machine Learning for Astrophysics</em>. Poster.
-                <small><a href="https://arxiv.org/abs/2308.05011">Paper</a> · <a href="https://icml.cc/media/PosterPDFs/ICML%202023/28161.png?t=1690060216.8595192">Poster</a> · <a href="bib/anomaly_icml.bib" download="clash.bib">BibTeX</a></small></li>
-              <li>G. Cabrera-Vives, C. Bolivar, F. Förster, A. M. Muñoz Arancibia, <strong>M. Pérez-Carrasco</strong>, E. Reyes. "Domain adaptation via minimax entropy for real/bogus classification of astronomical alerts." <em>ICML 2023 Workshop on Machine Learning for Astrophysics</em>. Poster.
-                <small><a href="https://arxiv.org/abs/2308.07538">Paper</a> · <a href="https://icml.cc/media/PosterPDFs/ICML%202023/28173.png?t=1689963014.762162">Poster</a> · <a href="bib/domain_icml.bib" download="domain_icml.bib">BibTeX</a></small></li>
-              <li><strong>M. Pérez-Carrasco</strong>, P. Protopapas, G. Cabrera-Vives. "Con<sup>2</sup>DA: Simplifying Semi-supervised Domain Adaptation by Learning Consistent and Contrastive Feature Representations." <em>NeurIPS 2021 Workshop on Distribution Shifts</em>. Poster.
-                <small><a href="https://arxiv.org/abs/2204.01558">Paper</a> · <a href="https://neurips.cc/virtual/2021/35524">Talk</a> · <a href="bib/con2da.bib" download="con2da.bib">BibTeX</a></small></li>
-              <li><strong>M. Pérez-Carrasco</strong>, G. Cabrera-Vives, P. Protopapas. "Matching Embeddings for Domain Adaptation." <em>Astroinformatics 2019, Caltech, Pasadena, CA, USA</em>. Best Student Paper Award.
-                <small><a href="https://www.youtube.com/watch?v=se5B7w-Tfco" target="_blank">Talk</a></small></li>
-              <li>Trainer, <em>ComputeFest 2019, Harvard University, Boston, MA, USA</em>.
-                <small><a href="https://github.com/Harvard-IACS/2019-computefest" target="_blank">Repository</a></small></li>
-            </ul>
-          </div>
-          
-          <!-- Teaching Section -->
-          <div class="academic-section" id="teaching">
-            <h2 class="section-title">Teaching Experience</h2>
-            
-            <div class="row">
-              <div class="col-lg-12">
-                <h4 class="mb-4">University of Concepción, Chile</h4>
+          <div class="links"><span>GPA: 5.9/7.0</span></div>
+        </div>
+      </div>
 
+      <footer>© <script>document.write(new Date().getFullYear())</script> Manuel Pérez Carrasco · <a href="mailto:m.perez-carrasco@tum.de">m.perez-carrasco@tum.de</a></footer>
+    </main>
+  </div>
 
-                <div class="teaching-card">
-                  <h5 class="teaching-title">Data Analysis</h5>
-                  <p class="teaching-location">School of Engineering Department</p>
-                  <span class="teaching-role">Lecturer</span>
-                  <span class="text-muted ms-2">2024-2</span>
-                  <p>Designed curriculum, lectures, assessments, laboratories, and homework for audiences of ~40 students.</p>
-                </div>
-                
-                <div class="teaching-card">
-                  <h5 class="teaching-title">Deep Learning</h5>
-                  <p class="teaching-location">School of Engineering Department</p>
-                  <span class="teaching-role">Lecturer</span>
-                  <span class="text-muted ms-2">2022-1, 2023-1, 2024-1</span>
-                  <p>Co-taught with Professor Guillermo Cabrera. Co-designed curriculum, lectures, assessments, laboratories, and homework for audiences of ~30 students.</p>
-                </div>
-                
-                <div class="teaching-card">
-                  <h5 class="teaching-title">Introduction to Data Science</h5>
-                  <p class="teaching-location">School of Engineering Department</p>
-                  <span class="teaching-role">Lecturer</span>
-                  <span class="text-muted ms-2">2021-2, 2022-2</span>
-                  <p>Co-taught with Professor Guillermo Cabrera. Responsible for designing lectures, assessments, laboratories, and homework for audiences of ~30 students.</p>
-                </div>
-                
-                <div class="teaching-card">
-                  <h5 class="teaching-title">Advanced Topics in Machine Learning</h5>
-                  <p class="teaching-location">Department of Industrial Engineering</p>
-                  <span class="teaching-role">Lecturer</span>
-                  <span class="text-muted ms-2">2020-1</span>
-                  <p>Co-taught with Professor Rodrigo de la Fuente. This elective course aimed at graduate and undergraduate students of engineering focused on deep learning fundamentals. The course covered neural network architectures such as MLP, CNN, and RNN, as well as advanced topics like reinforcement learning, representation learning, and deep generative models.</p>
-                </div>
-                
-                <div class="teaching-card">
-                  <h5 class="teaching-title">Introduction to Machine Learning</h5>
-                  <p class="teaching-location">Department of Industrial Engineering</p>
-                  <span class="teaching-role">Lecturer</span>
-                  <span class="text-muted ms-2">2019-2</span>
-                  <p>Co-taught with Professor Rodrigo de la Fuente. This elective course aimed at undergraduate students covered the basics of machine learning, including supervised learning (Regression, Logistic regression, decision trees, Random Forest, SVM) and unsupervised learning (k-means, PCA).</p>
-                </div>
-                
-                <div class="teaching-card">
-                  <h5 class="teaching-title">Machine Learning for Business Intelligence</h5>
-                  <p class="teaching-location">Department of Industrial Engineering</p>
-                  <span class="teaching-role">Teaching Assistant</span>
-                  <span class="text-muted ms-2">2018-1</span>
-                  <p>Responsible for recitations and laboratory sessions. This course mixed classical machine learning with deep learning algorithms, showing how to apply these techniques to large-scale industry problems.</p>
-                </div>
-                
-                <div class="teaching-card">
-                  <h5 class="teaching-title">System Modelling</h5>
-                  <p class="teaching-location">Department of Industrial Engineering</p>
-                  <span class="teaching-role">Teaching Assistant</span>
-                  <span class="text-muted ms-2">2017-2</span>
-                  <p>Responsible for recitations. This mandatory course for 2nd year Industrial Engineering students taught mathematical modeling and solving basic operation research problems using linear programming.</p>
-                </div>
-                
-                <h4 class="mb-4 mt-5">Harvard University, Cambridge, MA, USA</h4>
-                
-                <div class="teaching-card">
-                  <h5 class="teaching-title">Data Science 2: Advanced Topics in Data Science</h5>
-                  <p class="teaching-location">Institute for Applied Computational Sciences</p>
-                  <span class="teaching-role">Teaching Fellow</span>
-                  <span class="text-muted ms-2">2019-1</span>
-                  <p>Served as teaching fellow for this mandatory course of the Master in Data Science program. Responsible for office hours, grading, and guiding student projects. The course covered advanced methods for data wrangling, data visualization, deep neural networks, and statistical modeling.</p>
-                </div>
-              </div>
-            </div>
-          <!-- Education Section -->
-          <div class="academic-section" id="education">
-            <h2 class="section-title">Education</h2>
-            <div class="row mb-4">
-              <div class="col-md-8">
-                <h3 class="degree-title">MSc. Computer Science</h3>
-                <p class="mb-0"><strong>University of Concepción</strong> | Mar. 2017 – Oct. 2019 | GPA: 6.1/7.0</p>
-                <ul class="mt-2">
-                  <li>Thesis: "Semi-supervised Adversarial Variational Domain Adaptation for Image Classification" (Perfect 7.0/7.0 Grade)</li>
-                  <li>Research work received best student paper award at Astroinformatics 2019 conference, Caltech</li>
-                </ul>
-              </div>
-            </div>
-            
-            <div class="row">
-              <div class="col-md-8">
-                <h3 class="degree-title">B.S. Industrial Engineering</h3>
-                <p class="mb-0"><strong>University of Concepción</strong> | Mar. 2013 – Sep. 2018 | GPA: 5.9/7.0</p>
-                <ul class="mt-2">
-                  <li>Undergraduate honor research thesis published in Publications of the Astronomical Society of the Pacific</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          </div>
-
-
-  <!-- Include only the necessary JavaScript -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-  
-  <!-- Lazy loading script -->
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      // Auto-collapse sidebar on mobile when clicking a link
-      const sidebarLinks = document.querySelectorAll('#sidebar .nav-link');
-      const sidebar = document.getElementById('sidebarContent');
-      
-      sidebarLinks.forEach(link => {
-        link.addEventListener('click', function() {
-          if (window.innerWidth < 992) {
-            const bsCollapse = new bootstrap.Collapse(sidebar);
-            bsCollapse.hide();
-          }
-        });
-      });
-    });
-  </script>
-</body>
-</html>
-
-  <!-- Bootstrap JS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-  
-  <!-- Custom JS -->
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      // Mobile navigation toggle
-      const mobileMenuToggle = document.getElementById('toggleSidebar');
-      const sidebar = document.getElementById('sidebar');
-      const overlay = document.getElementById('sidebarOverlay');
-
-      function openMobileMenu() {
-        sidebar.classList.add('show');
-        overlay.classList.add('show');
-        document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
-      }
-      
-      function closeMobileMenu() {
-        sidebar.classList.remove('show');
-        overlay.classList.remove('show');
-        document.body.style.overflow = ''; // Restore scrolling
-      }
-      
-      mobileMenuToggle.addEventListener('click', openMobileMenu);
-      overlay.addEventListener('click', closeMobileMenu);
-      
-      // Close menu when clicking a link
-      const sidebarLinks = document.querySelectorAll('#sidebar .nav-link');
-      sidebarLinks.forEach(link => {
-        link.addEventListener('click', closeMobileMenu);
-      });
-      
-      // Close mobile menu on window resize (if screen becomes large enough)
-      window.addEventListener('resize', function() {
-        if (window.innerWidth >= 992) {
-          closeMobileMenu();
-        }
-      });
-    });
-  </script>
 </body>
 </html>
