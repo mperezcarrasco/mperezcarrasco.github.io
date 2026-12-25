@@ -1,0 +1,125 @@
+// Text of the documentation. Source: the SKILL.md files and the README of the harness.
+const START = { you: 'You type it', either: 'You type it, or the agent loads it', agent: 'The agent loads it', once: 'You type it, once per project' };
+
+const SKILLS = {
+  'setup-research-harness': { start: 'once', line: 'Add the hooks that keep the project notes up to date.',
+    what: 'The installer copies skills but not hooks. This skill adds four hooks to Claude Code or Codex: a brief at the start of a session, a reminder to record what was settled, a check after an edit, and a check at the end of a turn. It also turns the superpowers plugin off in this project, because its workflow competes with the coding skills.',
+    when: [['You just installed the skills', '/setup-research-harness'], ['You updated them', '/setup-research-harness again'], ['You want to remove them', '/setup-research-harness first, then the installer']],
+    needs: 'The skill scientific-context, installed in the project or globally.', writes: 'The hooks in your agent’s settings file, and .scientific-context.yaml if you set the project up.', stops: 'It shows each change to your settings and waits for your yes.', fit: ['scientific-ideation', 'scientific-context'] },
+  'grilling': { start: 'either', line: 'Get interviewed about a plan or an experiment before you build it.',
+    what: 'The agent asks about every choice in your plan, in rounds. Each question comes with a recommended answer, so “yes” is a full reply. Your answers decide the next questions. It looks up facts in your files by itself and asks you only for decisions. It writes no code.',
+    when: [['You are about to run an experiment', '/grilling'], ['You want to build something and the design is not clear', '/grilling'], ['You have only a vague idea, no project plan', '/scientific-ideation'], ['The design is agreed and you want code', '/scientific-to-spec']],
+    needs: 'Nothing. To keep a record of your answers, the project needs the hooks from /setup-research-harness.', writes: 'Nothing by itself. With the hooks, the agent writes the terms and decisions you settle in docs/.', stops: 'After every round of questions.', fit: ['scientific-to-spec', 'scientific-ideation', 'scientific-context'],
+    concept: ['What gets written, and what does not', 'A choice becomes a decision when two things are true: later experiments must follow it, or the paper must state it; and another choice could change a result. All other choices stay in the conversation. A term goes in the glossary when it was unclear, had two names, or was invented in the project.'],
+    faq: [['How long does a session take?', 'It ends when no question is left open. You can stop earlier; what was written stays.'], ['Do I have to accept the recommended answers?', 'No. They save you typing when you agree. A different answer changes the next round of questions.'], ['What do I do when it ends?', 'To build code, run /scientific-to-spec in the same session, because it reads this conversation.']],
+    signs: ['Each question has a recommended answer.', 'It does not ask you for facts that are in your files.', 'In a project with the hooks, new files appear in docs/decisions/.', 'It asks you to confirm before it acts on the plan.'] },
+  'scientific-to-spec': { start: 'you', line: 'Turn the agreed conversation into a written spec.',
+    what: 'It writes what the code must do: required behaviour with units and valid ranges, known answers to check against, and the choices still open. It does not interview you again.',
+    when: [['The interview is done and you want code', '/scientific-to-spec'], ['The design is still open', '/grilling'], ['The change is small', '/scientific-implement']],
+    needs: 'A conversation where the design was agreed. Run it in the same session.', writes: 'docs/specs/<task>-<name>/spec.md', stops: 'It asks you to confirm where the code will be tested.', fit: ['scientific-to-tickets', 'grilling'] },
+  'scientific-to-tickets': { start: 'you', line: 'Split the spec into small tickets that each work from end to end.',
+    what: 'Each ticket goes from loading the data to a tested output, and says which tickets must be done before it. Each one has a check: a command and the result it must give.',
+    when: [['You have a spec', '/scientific-to-tickets'], ['The work fits in one session', '/scientific-implement']],
+    needs: 'A spec, or a plan in the conversation.', writes: 'One file per ticket, beside the spec.', stops: 'You approve the tickets and settle every open choice of the spec.', fit: ['scientific-implement-spec', 'scientific-implement', 'scientific-to-spec'] },
+  'scientific-implement-spec': { start: 'you', line: 'Build the whole spec, with a new agent for each ticket.',
+    what: 'It works on a branch. Tickets that do not depend on each other are built at the same time. When all are done, it runs the full test suite, runs the code on real data and reviews the result.',
+    when: [['You have a spec with several tickets', '/scientific-implement-spec'], ['You want to follow one ticket closely', '/scientific-implement']],
+    needs: 'A spec with tickets, scientific-tdd and scientific-code-review.', writes: 'Code and tests on a branch, and the status of each ticket.', stops: 'At a choice that could change a result, and before the merge.', fit: ['scientific-code-review', 'scientific-to-tickets'] },
+  'scientific-implement': { start: 'you', line: 'Build one ticket, or a small piece of work, in this session.',
+    what: 'The same rules as the whole-spec version, but in the session you are in, so you can follow each step.',
+    when: [['You want to build one ticket', '/scientific-implement'], ['You want the whole spec built', '/scientific-implement-spec']],
+    needs: 'scientific-tdd and scientific-code-review.', writes: 'Code and tests on the branch of the spec.', stops: 'At a choice that could change a result, and before the merge.', fit: ['scientific-code-review', 'scientific-to-tickets'] },
+  'scientific-code-review': { start: 'either', line: 'Review a change against your standards, the spec and the raw data.',
+    what: 'Three reviewers work separately. One checks the code against your standards and looks for faults that corrupt a result without an error. One compares the code with the spec. One recomputes the key numbers from the raw data, with its own code.',
+    when: [['You want to review a branch', '/scientific-code-review'], ['You want to check a finished run', '/scientific-code-review, and name the run'], ['You are using an implement skill', 'nothing, it runs the review itself']],
+    needs: 'A starting point to compare with, such as main.', writes: 'Nothing. The reports are in the chat.', stops: 'It asks for the starting point or the spec if it cannot find them.', fit: ['scientific-implement-spec', 'scientific-tdd'] },
+  'scientific-ideation': { start: 'you', line: 'Take a research idea to an agreed plan.',
+    what: 'It reads your data and notes, asks for your ideas first, adds its own, and then tests the best ones. You choose one direction, and the agent interviews you until the plan is clear. “Do not do this project” is also a valid result.',
+    when: [['You start a project', '/scientific-ideation'], ['The question or a hypothesis needs a new look', '/scientific-ideation'], ['The plan is clear and you must design one experiment', '/grilling']],
+    needs: 'Nothing.', writes: 'docs/project.md, and a session file in docs/ideation/ so that you can stop and continue.', stops: 'It waits for your ideas, for your choice of direction, and for your OK on the final plan.', fit: ['literature-search', 'grilling', 'research-kb'] },
+  'literature-search': { start: 'either', line: 'Find papers, read them in full and store them with checked metadata.',
+    what: 'A script fetches the title, authors, year and DOI of each paper, so the agent never types them from memory. The agent reads the full text and writes notes. A second agent then checks the claims in the notes against the papers.',
+    when: [['You have a research question', 'ask for a search on it'], ['You have a DOI or an arXiv ID', 'ask to add the paper'], ['You want to learn the subject from the papers', '/class-builder']],
+    needs: 'pdftotext (poppler).', writes: 'docs/literature/: searches, papers and figures.', stops: 'It shows the search plan and waits for your OK.', fit: ['class-builder', 'scientific-ideation'] },
+  'class-builder': { start: 'either', line: 'Turn papers into an interactive lecture.',
+    what: 'It writes a lecture with worked examples and demos. A script records the source of every number, and the build fails if the page and the script disagree.',
+    when: [['You must learn a subject from several papers', '/class-builder'], ['You do not have the papers yet', '/literature-search']],
+    needs: 'Python 3.11, Node.js and pdftotext.', writes: 'docs/classes/', stops: 'You approve the outline before it writes.', fit: ['literature-search', 'research-kb'] },
+  'scientific-context': { start: 'agent', line: 'Write a term, a decision or a finding down when it is settled.',
+    what: 'It is the memory of the project. It keeps the glossary, the decisions and the progress entries, and checks their format. Every finding has a label: confirmed (a saved run shows it), suspected (nobody tested it) or unverified (no saved source).',
+    when: [['A term means two things', 'nothing, the agent asks you'], ['A run ends', 'nothing, the agent writes the entry'], ['You want something recorded now', 'ask for it']],
+    needs: 'The hooks from /setup-research-harness.', writes: 'docs/glossary.md, docs/decisions/, docs/progress/, and two indexes.', stops: 'It asks once whether to set the project up. After that it tells you in one line what it wrote.', fit: ['setup-research-harness', 'grilling', 'research-kb'] },
+  'research-kb': { start: 'either', line: 'Read the project notes as a website.',
+    what: 'It shows docs/ as a local site: a board of tasks, the plan, the timeline, decisions, papers and classes. You can write comments and ideas on the pages.',
+    when: [['You want to see where the project is', '/research-kb'], ['You wrote comments on the site', 'ask the agent to work on the notes']],
+    needs: 'Python 3.11 and a plan in docs/project.md.', writes: 'The site, in site/. Your comments go to docs/notes/.', stops: 'Before it changes the plan or the meaning of an entry.', fit: ['scientific-ideation', 'scientific-context'] },
+  'scientific-tdd': { start: 'either', line: 'The rules for writing the test first. The implement skills load it for you.',
+    what: 'One failing test, then the code that passes it, then the next one. For numerical code it also tests physical bounds and the inputs that corrupt a result silently, such as NaN or a missing hour.',
+    when: [['You fix a bug or build a function test-first', '/scientific-tdd'], ['You are using an implement skill', 'nothing, it loads this one']],
+    needs: 'Nothing.', writes: 'Tests and code.', stops: 'You confirm where the tests go, unless an approved spec already says it.', fit: ['scientific-implement', 'scientific-code-review'] },
+};
+
+const PAGES = { // pages that are not a skill
+  install: ['Install', `<p>Run this in your own terminal, in the folder of your project. If an agent runs it, the installer asks nothing and installs every skill.</p>
+<pre>npx skills@latest add mperezcarrasco/research-harness</pre>
+<p>The repository is private. Send Manuel your GitHub username first, and accept the invitation from GitHub.</p>
+<p>Then start your agent in the project, run <a href="#setup-research-harness">/setup-research-harness</a> and open a new session. In Codex, open <code>/hooks</code> and trust the four hooks first.</p>
+<h2>What you need</h2><p>macOS or Linux, Python 3.9 or newer (3.11 for research-kb and class-builder), Node.js, and pdftotext for the literature skills.</p>`],
+  example: ['Example', null],
+  which: ['Which skill do I need?', null],
+  folder: ['The docs folder', `<p>Everything the skills write stays in your project, as plain Markdown.</p><pre>${`docs/
+├── project.md      the plan
+├── ideas.md        ideas for later
+├── ideation/       one file per ideation session
+├── glossary.md     what each word means
+├── decisions/      what experiments and the paper must follow
+├── progress/       what the work found and where it stands
+├── specs/          one folder per spec, with its tickets
+├── topics.md       the current choice for each topic
+├── index.md        one line per entry
+├── literature/     searches, papers, figures
+├── classes/        interactive lectures
+└── notes/          comments you wrote on the site`}</pre>`],
+  hooks: ['The hooks', `<p>Hooks are commands that your agent runs by itself at fixed moments. They act only in a project with a <code>.scientific-context.yaml</code>.</p>
+<table><tr><th>Moment</th><th>What the agent gets</th></tr><tr><td>Session start</td><td>The brief: where each task stands, what comes next, and the current choices</td></tr><tr><td>Each message</td><td>One line that reminds it to record what was settled</td></tr><tr><td>After an edit</td><td>The problems of the entry it edited</td></tr><tr><td>End of a turn</td><td>The runs that no entry names, and the notes that are unfinished</td></tr></table>`],
+  words: ['Words we use', `<table><tr><th>Word</th><th>Meaning</th></tr><tr><td>Skill</td><td>A file of instructions that the agent loads for one kind of work</td></tr><tr><td>Hook</td><td>A command that the agent’s program runs at a fixed moment</td></tr><tr><td>Brief</td><td>The summary of the project that a new session starts with</td></tr><tr><td>Decision</td><td>A choice that later work must follow and that could change a result</td></tr><tr><td>Progress entry</td><td>A note of what a step of work found and where it stands</td></tr><tr><td>Spec</td><td>What the code must do, and how we will know it is right</td></tr><tr><td>Ticket</td><td>A small part of a spec that works from end to end</td></tr></table>`],
+  limits: ['Known limits', `<ul><li>class-builder is experimental. Its review of the teaching can give different answers on the same lecture.</li><li>scientific-ideation has passed scripted cases, but not yet a full real session.</li><li>literature-search cannot use Semantic Scholar without a key, or dblp.</li><li>In Claude Code, a global skill wins over a project skill with the same name. Remove an older global copy first.</li><li>With very many global skills, Codex may not pick a skill by itself. Type <code>$name</code> to start it.</li></ul>`],
+  updates: ['Updates', `<pre>npx skills@latest update</pre><p>Then run <a href="#setup-research-harness">/setup-research-harness</a> again.</p>
+<table><tr><th>Version</th><th>What changed</th></tr><tr><td>v0.3.5</td><td>Three faults corrected in the hooks and the steps with sub-agents</td></tr><tr><td>v0.3.4</td><td>Faults from two audits corrected; each spec has its own branch</td></tr><tr><td>v0.3.0</td><td>Six new skills that take a design to tested code</td></tr><tr><td>v0.2.0</td><td>New design of the site</td></tr></table>`],
+};
+
+const GROUPS = [
+  ['Getting started', 'See an example, install once, then find your way.', ['example', 'install', 'setup-research-harness', 'which']],
+  ['Plan and read', 'Find the question and learn the subject.', ['scientific-ideation', 'literature-search', 'class-builder']],
+  ['Build and check', 'From an experiment idea to checked code, in order.', ['grilling', 'scientific-to-spec', 'scientific-to-tickets', 'scientific-implement-spec', 'scientific-implement', 'scientific-code-review', 'scientific-tdd']],
+  ['Project memory', 'What the project keeps between sessions.', ['scientific-context', 'research-kb', 'folder', 'hooks']],
+  ['Help', 'Words, limits and versions.', ['words', 'limits', 'updates']],
+];
+
+const SITUATIONS = [
+  ['Start', [['I am new here', 'install'], ['I installed the skills', 'setup-research-harness'], ['I have an idea but no plan', 'scientific-ideation']]],
+  ['Learn', [['I need papers on a question', 'literature-search'], ['I must learn a subject from papers', 'class-builder']]],
+  ['Decide', [['I am about to run an experiment', 'grilling']]],
+  ['Build', [['The design is agreed and I want code', 'scientific-to-spec'], ['I have a spec', 'scientific-to-tickets'], ['I have tickets, build them all', 'scientific-implement-spec'], ['I have one ticket or a small change', 'scientific-implement'], ['I want to fix a bug test-first', 'scientific-tdd']]],
+  ['Check', [['I want a branch or a run reviewed', 'scientific-code-review']]],
+  ['Come back', [['I want to see where the project is', 'research-kb'], ['I want something written down', 'scientific-context']]],
+];
+
+// The Example page. The project is invented; it shows no real result.
+const STORY = [
+  { t: 'Install', type: 'npx skills@latest add mperezcarrasco/research-harness', then: '/setup-research-harness', text: 'Run the first command in your own terminal, in the folder of the project. Then start your agent and type the second one. It shows the hooks it will add and waits for your yes.', skills: ['setup-research-harness'], files: ['.scientific-context.yaml'] },
+  { t: 'Agree on a plan', type: '/scientific-ideation', text: 'The agent reads your sensor data and notes, and asks for your ideas before it gives its own. You pick a direction. It interviews you until the question, the objectives and the stages are clear.', say: ['Agent', 'What result would make you stop this project?'], skills: ['scientific-ideation'], files: ['docs/project.md', 'docs/ideation/'] },
+  { t: 'Read what exists', type: 'Find papers on how to choose the CO₂ background of a city', text: 'You approve the search plan. The agent reads the papers in full and stores them with checked metadata. If the subject is new to you, ask for a class made from them.', skills: ['literature-search', 'class-builder'], files: ['docs/literature/', 'docs/classes/'] },
+  { t: 'Decide before you run', type: '/grilling', text: 'The agent asks about each choice of the experiment and recommends an answer. A choice that can change a result becomes a decision, and the config names it.', say: ['Agent', 'Which background do we subtract: the roof station, the lowest station, or none? I recommend the roof station.'], skills: ['grilling'], files: ['docs/glossary.md', 'docs/decisions/D001-….md'] },
+  { t: 'Build it', type: '/scientific-to-spec', then: '/scientific-to-tickets, then /scientific-implement-spec', text: 'Stay in the same session. The spec says what the code must do and which known answers it must reach. The tickets split the work. The agents build on a branch and stop when a choice could change a result.', skills: ['scientific-to-spec', 'scientific-to-tickets', 'scientific-implement-spec', 'scientific-implement', 'scientific-tdd'], files: ['docs/specs/T1.2-background/spec.md', 'docs/specs/T1.2-background/tickets/'] },
+  { t: 'Check the result', type: 'Yes, merge it', text: 'Before it asks for the merge, the agent gives you three reviews: your standards, the spec, and the key numbers recomputed from the raw data. You read them and decide.', skills: ['scientific-code-review'], files: [] },
+  { t: 'Come back next week', type: 'Where were we?', text: 'The agent recorded what the run showed. A new session starts with a brief: where each task stands, what comes next, and the current choices. To see it yourself, open the site.', skills: ['scientific-context', 'research-kb'], files: ['docs/progress/P001-….md', 'docs/topics.md', 'docs/index.md', 'site/'] },
+];
+
+const REPO = 'https://github.com/mperezcarrasco/research-harness';
+const TAG = { 'class-builder': 'experimental' };
+const FROM_POCOCK = { // which skills come from his, as in the Licenses section of the README
+  same: ['grilling', 'scientific-to-spec', 'scientific-to-tickets', 'scientific-implement', 'scientific-implement-spec', 'scientific-tdd', 'scientific-code-review'],
+  start: ['scientific-context', 'scientific-ideation'],
+  parts: ['class-builder'],
+};

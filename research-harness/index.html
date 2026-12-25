@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Documentation of the Research Harness. Shared by its link: no page of the portfolio links here. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Research Harness</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+  <link href="../css/site.css" rel="stylesheet">
+  <style>
+    html { scroll-padding-top: 24px; }
+    main { padding-bottom: 80px; }
+    main > * { max-width: 900px; }
+    main h1 { font-size: clamp(28px, 3vw, 38px); margin-bottom: 10px; overflow-wrap: anywhere; }
+    main p, main li { max-width: 72ch; } main p + p { margin-top: 12px; }
+    main ul { padding-left: 20px; }
+    .lead { max-width: 40ch; }
+    .sub { color: var(--muted); font-size: 19px; }
+    .note { color: var(--muted); font-size: 15px; }
+    pre, code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; }
+    pre { background: #f5f5f5; padding: 14px 16px; margin: 14px 0; overflow-x: auto; line-height: 1.5; }
+    table { border-collapse: collapse; width: 100%; font-size: 16px; margin-top: 8px; }
+    th { text-align: left; font-weight: 500; color: var(--muted); font-size: 15px; }
+    th, td { padding: 9px 16px 9px 0; border-top: 1px solid var(--line); vertical-align: top; }
+    .todo { border-left: 3px solid var(--line); padding-left: 14px; color: var(--muted); font-size: 15px; }
+    .sidebar .home { color: #fff; text-decoration: none; }
+    .sidebar .tree { flex-wrap: nowrap; flex-direction: column; font-size: 15px; }
+    .sidebar .tree a { padding: 3px 0; overflow-wrap: anywhere; }
+    .sidebar .tree b { color: #fff; font-weight: 600; margin-top: 14px; }
+    .sidebar .tree .n { display: inline-block; min-width: 30px; color: #8c8c8c; }
+    .group .entry { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 860px) { .group .entry { grid-template-columns: 270px minmax(0, 1fr); } }
+    .facts { display: grid; gap: 4px 20px; margin: 22px 0; font-size: 16px; }
+    .facts dt { color: var(--muted); } .facts dd { margin: 0 0 8px; }
+    @media (min-width: 620px) { .facts { grid-template-columns: 130px minmax(0, 1fr); } .facts dd { margin: 0; } }
+    .pager { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); margin-top: 48px; padding-top: 14px; }
+    #menu { display: none; }
+    @media (max-width: 959px) { #menu { display: block; margin-top: 14px; padding: 8px 14px; border: 1px solid #fff; color: #fff; } #menu[aria-expanded=false] + .tree { display: none; } }
+    .tag { font-size: 14px; font-weight: 500; color: var(--muted); border: 1px solid var(--line); padding: 1px 7px; white-space: nowrap; vertical-align: middle; }
+    /* Example */
+    .story { display: grid; gap: 0 48px; max-width: 1100px !important; }
+    .files { font: 14px/1.7 ui-monospace, Menlo, monospace; }
+    .files li { list-style: none; color: #b5b5b5; overflow-wrap: anywhere; } .files li.old { color: var(--muted); } .files li.new { color: var(--ink); font-weight: 700; }
+    .files ul { padding: 0; }
+    .step { padding: 30px 0; border-top: 1px solid var(--line); } .step h2 { margin: 0 0 10px; }
+    .say { border-left: 3px solid var(--ink); padding-left: 14px; margin-top: 14px; }
+    .files { display: none; }
+    @media (min-width: 1180px) { .story { grid-template-columns: minmax(0, 1fr) 300px; } .files { display: block; position: sticky; top: 40px; align-self: start; padding-top: 30px; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1><a class="home" href="#overview">Research Harness</a></h1>
+      <p>Skills that help an AI agent do research with you, and remember it.</p>
+      <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="tree" id="nav" aria-label="Documentation"></nav>
+    </aside>
+    <main id="main"></main>
+  </div>
+  <script src="content.js"></script>
+  <script src="docs.js"></script>
+</body>
+</html>
