@@ -110,6 +110,7 @@ ${moment('Before it stops', hookLayer('What is still missing', 'Stop', `<p>Only 
 </div>`;
 
 const PAGES = { // pages that are not a skill
+  spec: ['Spec-driven development', ''],
   install: ['Install', `<p>Run this in your own terminal, in the folder of your project. If an agent runs it, the installer asks nothing and installs every skill.</p>
 <pre>npx skills@latest add mperezcarrasco/research-harness</pre>
 <p>The repository is private. Send Manuel your GitHub username first, and accept the invitation from GitHub.</p>
@@ -146,7 +147,7 @@ ${PROMPT_DIAGRAM}
 const GROUPS = [
   ['Getting started', 'See an example, install once, then find your way.', ['example', 'install', 'setup-research-harness', 'which']],
   ['Plan and read', 'Find the question and learn the subject.', ['scientific-ideation', 'literature-search', 'class-builder']],
-  ['Build and check', 'From an experiment idea to checked code, in order.', ['grilling', 'scientific-to-spec', 'scientific-to-tickets', 'scientific-implement-spec', 'scientific-implement', 'scientific-code-review', 'scientific-tdd']],
+  ['Build and check', 'From an experiment idea to checked code, in order.', ['spec', 'grilling', 'scientific-to-spec', 'scientific-to-tickets', 'scientific-implement-spec', 'scientific-implement', 'scientific-code-review', 'scientific-tdd']],
   ['Project memory', 'What the project keeps between sessions.', ['scientific-context', 'research-kb', 'folder', 'hooks']],
   ['Help', 'Words, limits and versions.', ['words', 'limits', 'updates']],
 ];

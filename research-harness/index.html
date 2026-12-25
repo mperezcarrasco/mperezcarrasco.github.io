@@ -59,6 +59,43 @@
     .say { border-left: 3px solid var(--ink); padding-left: 14px; margin-top: 14px; }
     .files { display: none; }
     @media (min-width: 1180px) { .story { grid-template-columns: minmax(0, 1fr) 300px; } .files { display: block; position: sticky; top: 40px; align-self: start; padding-top: 30px; } }
+    /* Spec-driven development */
+    #lesson{overflow-wrap:anywhere;max-width:820px}
+    #lesson h2{margin:38px 0 12px}
+    #lesson .kicker{color:var(--link);font-size:14px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;margin-bottom:12px}
+    #lesson blockquote{margin:20px 0 14px;padding:5px 0 5px 18px;font-size:21px;border-left:3px solid var(--link);line-height:1.35}
+    #lesson figure{margin:16px 0 20px;border-block:1px solid var(--line);padding:16px 0}
+    #lesson svg{width:100%;display:block;max-width:720px;margin:auto}
+    #lesson figcaption{font-size:15px;color:var(--muted);margin:8px 0}
+    .controls,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .controls button{font-weight:550;font-size:15px;color:var(--link);border:1px solid var(--line);padding:7px 12px}
+    .controls button:hover{border-color:var(--link)}
+    .controls button[aria-pressed=true]{background:var(--link);border-color:var(--link);color:white}
+    .legend{gap:16px;font-size:14px;color:var(--muted);margin-top:8px}
+    .legend span:before{display:inline-block;content:'';margin-right:7px;width:10px;height:10px;background:#111}
+    .legend span:first-child:before{background:var(--link);transform:rotate(45deg)}
+    .legend span:last-child:before{background:white;border:1px dashed #111;border-radius:5px}
+    #lesson summary{cursor:pointer;color:var(--link);font-weight:600;padding:14px 0}
+    #lesson details{margin-top:26px;border-block:1px solid var(--line);padding-bottom:4px}
+    #lesson .sheet{background:#f6f7f8;padding:18px 22px;margin:18px 0}
+    .sheet th{width:28%}
+    #lesson .sheet td{padding-right:0}
+    #lesson .math{font-size:clamp(22px,3vw,32px);line-height:1.25;color:var(--link);margin:12px 0;font-weight:550;font-variant-numeric:tabular-nums}
+    #lesson .compare td:first-child{width:36%}
+    #lesson .compare b{display:block}
+    #lesson .mobileFlow{display:none}
+    @media(max-width:620px){
+    #lesson .sheet{padding:12px}
+    #lesson .controls button{font-size:14px;padding:6px 9px}
+    #lesson table{font-size:15px}
+    #lesson .wideFlow{display:none}
+    #lesson .mobileFlow{display:block}
+    #lesson .mobileFlow div{margin:0 auto;text-align:center;width:84%;font-size:15px;padding:5px;border:1px solid}
+    #lesson .mobileFlow .human{background:var(--link);color:white}
+    #lesson .mobileFlow .agent{background:#111;color:white}
+    #lesson .mobileFlow .subagent{border-style:dashed;border-radius:20px}
+    #lesson .mobileFlow strong{display:block;text-align:center;color:var(--link)}
+    }
   </style>
 </head>
 <body>
@@ -72,6 +109,7 @@
     <main id="main"></main>
   </div>
   <script src="content.js"></script>
+  <script src="spec.js"></script>
   <script src="docs.js"></script>
 </body>
 </html>

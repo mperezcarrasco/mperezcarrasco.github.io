@@ -1,7 +1,7 @@
 // Draws the documentation of the Research Harness from content.js: an overview, and one page per entry of GROUPS.
 // The page is chosen by the hash: index.html#grilling.
 const name = id => SKILLS[id] ? '/' + id : PAGES[id][0];
-const line = id => SKILLS[id] ? SKILLS[id].line : { install: 'Get access, then run one command.', example: 'One project, from start to finish.', which: 'Your situation, and what to type.', folder: 'Every file the skills write.', hooks: 'What runs by itself, and when.', words: 'Short meanings of our terms.', limits: 'What does not work well yet.', updates: 'How to update, and what changed.' }[id];
+const line = id => SKILLS[id] ? SKILLS[id].line : { spec: 'How to turn a research decision into a testable calculation.', install: 'Get access, then run one command.', example: 'One project, from start to finish.', which: 'Your situation, and what to type.', folder: 'Every file the skills write.', hooks: 'What runs by itself, and when.', words: 'Short meanings of our terms.', limits: 'What does not work well yet.', updates: 'How to update, and what changed.' }[id];
 const link = id => `<a href="#${id}">${name(id)}</a>`;
 const tag = id => TAG[id] ? ` <span class="tag">${TAG[id]}</span>` : '';
 const credit = id => FROM_POCOCK.same.includes(id) ? '<p class="note">This is <a href="https://www.aihero.dev/skills">Matt Pocock’s skill</a> with small changes for research.</p>' : FROM_POCOCK.parts.includes(id) ? '<p class="note">Parts of this skill come from <a href="https://www.aihero.dev/skills">Matt Pocock’s skills</a>.</p>' : FROM_POCOCK.start.includes(id) ? '<p class="note">This skill started from <a href="https://www.aihero.dev/skills">Matt Pocock’s skills</a>.</p>' : '';
@@ -23,6 +23,7 @@ function draw(page) {
     <h2>Credit</h2><p>Many of these skills are <a href="https://www.aihero.dev/skills">Matt Pocock’s skills</a>, changed for research code. His guides explain them in more depth.</p>`];
   const i = order.indexOf(page), s = SKILLS[page];
   const pager = `<div class="pager"><span>${i ? '← ' + link(order[i - 1]) : ''}</span><span>${order[i + 1] ? link(order[i + 1]) + ' →' : ''}</span></div>`;
+  if (page === 'spec') return [nav, pager];
   if (!s) return [nav, `<h1>${name(page)}</h1><p class="sub">${line(page)}</p><br>${page === 'which' ? situationTable() + `<br><p>To see the skills in order, read the ${link('example')}.</p>` : page === 'example' ? EXAMPLE_INTRO + walkthrough() : PAGES[page][1]}${pager}`];
   return [nav, `<h1>/${page}${tag(page)}</h1><p class="sub">${s.line}</p>${facts(s)}${readSkill(page)}${credit(page)}
     <h2>What it does</h2><p>${s.what}</p>
@@ -55,6 +56,7 @@ function render() {
   const [nav, main] = draw(location.hash.slice(1));
   document.getElementById('nav').innerHTML = nav;
   document.getElementById('main').innerHTML = main + '<footer>Manuel Pérez-Carrasco · Draft</footer>';
+  if (location.hash === '#spec') document.getElementById('main').prepend(specArticle());
   menu.setAttribute('aria-expanded', 'false');
   scrollTo(0, 0); markFiles();
 }
