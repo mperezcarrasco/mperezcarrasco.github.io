@@ -59,6 +59,56 @@ const SKILLS = {
     needs: 'Nothing.', writes: 'Tests and code.', stops: 'You confirm where the tests go, unless an approved spec already says it.', fit: ['scientific-implement', 'scientific-code-review'] },
 };
 
+// The hooks page: what the agent reads, with the texts that hook.py of v0.3.5 gives for the invented project of the Example page.
+// When hook.py changes, run it again and copy its texts here.
+const HOOK_TEXTS = {
+  rules: `This project keeps its shared context in docs/: glossary, decisions and progress.
+Load the scientific-context skill when a term is vague or conflicting, when a choice is settled that later experiments or the paper must follow, before you write an experiment config, and when a run or a step of work ends.
+Its commands: python3 …/scientific-context/scripts/context.py <command> --root …/city-co2
+To answer a question from these notes, search docs/ and, if it exists, docs/literature/, cite the ids you used, and say which parts the notes do not cover. Save an answer only when the user asks.
+The brief below shows where the work stands. Open an entry before you act on it.`,
+  brief: `# city-co2: brief
+
+## Purpose
+Measure how much CO₂ the city emits, with the stations we have.
+In progress: T1 Emissions
+
+## Open tasks
+### T1.2 Subtract the background: one value per hour for every station. · P001 · 2026-12-25
+The roof station works as the background in winter
+Question: Does the roof station give a clean background?
+- suspected · The roof station follows the clean air in winter.
+Next: Test the summer months.
+
+## Current choices (all topics: docs/topics.md)
+- background: roof station · D001 · judgment`,
+  prompt: `If this message settles a term, a choice or a finding, record it now (scientific-context skill).`,
+  edit: `D002: Why is empty`,
+  runs: `These runs are new or changed in this session, and no entry names them:
+- runs/2026-11-10-background
+Record each in the progress entry of its task (scientific-context skill). If one is not worth an entry: python3 …/scientific-context/scripts/context.py skip <output> --reason "<why>" --root …/city-co2. If one is still going or belongs to another session, say so and stop.`,
+  unfinished: `Fill every part of D002, then run check.`,
+  errors: `Fix these problems in the notes, then run check:
+- D002: evidence must be one of tested, source, judgment, contradicted, got 'guess'`,
+};
+const hookPre = k => `<pre>${HOOK_TEXTS[k].replace(/</g, '&lt;')}</pre>`;
+const layer = (name, text) => `<div class="layer"><b>${name}</b><div>${text}</div></div>`;
+const hookLayer = (name, hook, text) => `<div class="layer hook"><div><b>${name}</b><span>${hook} hook</span></div><div>${text}</div></div>`;
+const moment = (when, layers) => `<section class="moment"><p class="note">${when}</p><div>${layers}</div></section>`;
+const PROMPT_DIAGRAM = `<div class="prompt-map">
+${moment('At the start', layer('System prompt and tools', 'From the agent’s program: how to behave, and the tools it can use.')
+  + layer('Your instruction files', '<code>CLAUDE.md</code> in Claude Code, <code>AGENTS.md</code> in Codex.')
+  + layer('List of skills', 'Their names and, in Claude Code, their descriptions. The full text comes later, when a skill starts.')
+  + hookLayer('Rules and brief', 'SessionStart', `<p>In a new session, and again after a clear, a compaction or a fork. A resumed session still has them.</p>${hookPre('rules')}<details><summary>The brief that follows</summary>${hookPre('brief')}</details>`))}
+${moment('With each message', layer('Your message', 'What you type.')
+  + hookLayer('Reminder', 'UserPromptSubmit', `<p>The same line every time.</p>${hookPre('prompt')}`))}
+${moment('While it works', layer('Text of a skill', 'The whole <code>SKILL.md</code>, when you or the agent starts the skill.')
+  + layer('Work of the agent', 'Its answers, its tool calls and their results.')
+  + hookLayer('Problems of an edited note', 'PostToolUse', `<p>After the agent edits an entry or the glossary, and only if the note has problems. Claude Code adds the text to the result of the edit; Codex puts it in place of the result.</p>${hookPre('edit')}`))}
+${moment('Before it stops', hookLayer('What is still missing', 'Stop', `<p>Only if something is missing. The agent then goes on working. Each problem is reported once per session.</p>
+  <p>A run that no entry names:</p>${hookPre('runs')}<p>An entry with empty parts:</p>${hookPre('unfinished')}<p>A note with errors:</p>${hookPre('errors')}`))}
+</div>`;
+
 const PAGES = { // pages that are not a skill
   install: ['Install', `<p>Run this in your own terminal, in the folder of your project. If an agent runs it, the installer asks nothing and installs every skill.</p>
 <pre>npx skills@latest add mperezcarrasco/research-harness</pre>
@@ -81,7 +131,12 @@ const PAGES = { // pages that are not a skill
 ├── classes/        interactive lectures
 └── notes/          comments you wrote on the site`}</pre>`],
   hooks: ['The hooks', `<p>Hooks are commands that your agent runs by itself at fixed moments. They act only in a project with a <code>.scientific-context.yaml</code>.</p>
-<table><tr><th>Moment</th><th>What the agent gets</th></tr><tr><td>Session start</td><td>The brief: where each task stands, what comes next, and the current choices</td></tr><tr><td>Each message</td><td>One line that reminds it to record what was settled</td></tr><tr><td>After an edit</td><td>The problems of the entry it edited</td></tr><tr><td>End of a turn</td><td>The runs that no entry names, and the notes that are unfinished</td></tr></table>`],
+<table><tr><th>Moment</th><th>What the agent gets</th></tr><tr><td>Session start</td><td>The brief: where each task stands, what comes next, and the current choices</td></tr><tr><td>Each message</td><td>One line that reminds it to record what was settled</td></tr><tr><td>After an edit</td><td>The problems of the entry it edited</td></tr><tr><td>End of a turn</td><td>The runs that no entry names, and the notes that are unfinished or have errors</td></tr></table>
+<h2>What the agent reads</h2>
+<p>The main parts of what the agent reads in a session, from top to bottom. The blocks with a black border come from the hooks, with their exact words. The order inside “At the start” can differ. The project is the invented one of the <a href="#example">Example</a>, and long paths are shortened.</p>
+${PROMPT_DIAGRAM}
+<h2>What no hook checks</h2>
+<p>If you settle a choice in the chat and the agent does not write it down, no hook notices. The hooks read files, not the meaning of the conversation, so the reminder is all they can do here. If you do not see a line such as “Wrote D002”, ask the agent to record the choice.</p>`],
   words: ['Words we use', `<table><tr><th>Word</th><th>Meaning</th></tr><tr><td>Skill</td><td>A file of instructions that the agent loads for one kind of work</td></tr><tr><td>Hook</td><td>A command that the agent’s program runs at a fixed moment</td></tr><tr><td>Brief</td><td>The summary of the project that a new session starts with</td></tr><tr><td>Decision</td><td>A choice that later work must follow and that could change a result</td></tr><tr><td>Progress entry</td><td>A note of what a step of work found and where it stands</td></tr><tr><td>Spec</td><td>What the code must do, and how we will know it is right</td></tr><tr><td>Ticket</td><td>A small part of a spec that works from end to end</td></tr></table>`],
   limits: ['Known limits', `<ul><li>class-builder is experimental. Its review of the teaching can give different answers on the same lecture.</li><li>scientific-ideation has passed scripted cases, but not yet a full real session.</li><li>literature-search cannot use Semantic Scholar without a key, or dblp.</li><li>In Claude Code, a global skill wins over a project skill with the same name. Remove an older global copy first.</li><li>With very many global skills, Codex may not pick a skill by itself. Type <code>$name</code> to start it.</li></ul>`],
   updates: ['Updates', `<pre>npx skills@latest update</pre><p>Then run <a href="#setup-research-harness">/setup-research-harness</a> again.</p>

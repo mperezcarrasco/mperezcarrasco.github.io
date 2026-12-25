@@ -38,6 +38,18 @@
     #menu { display: none; }
     @media (max-width: 959px) { #menu { display: block; margin-top: 14px; padding: 8px 14px; border: 1px solid #fff; color: #fff; } #menu[aria-expanded=false] + .tree { display: none; } }
     .tag { font-size: 14px; font-weight: 500; color: var(--muted); border: 1px solid var(--line); padding: 1px 7px; white-space: nowrap; vertical-align: middle; }
+    /* Hooks: what the agent reads */
+    .prompt-map { margin-top: 22px; font-size: 16px; }
+    .moment { display: grid; gap: 8px 20px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .moment > div { display: grid; gap: 8px; }
+    .layer { display: grid; gap: 4px 24px; padding: 11px 16px; border: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+    .layer b { color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.35; }
+    .layer.hook { padding: 14px 16px; border: 2px solid var(--ink); }
+    .layer.hook span { display: table; margin-top: 6px; padding: 1px 8px; background: var(--ink); color: #fff; font-size: 14px; }
+    .layer pre { margin: 8px 0 0; padding: 10px 12px; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .layer pre + p { margin-top: 14px; }
+    .layer details { margin-top: 10px; } .layer summary { color: var(--link); cursor: pointer; }
+    @media (min-width: 760px) { .moment { grid-template-columns: 110px minmax(0, 1fr); } .moment > .note { padding-top: 11px; } .layer { grid-template-columns: 190px minmax(0, 1fr); } }
     /* Example */
     .story { display: grid; gap: 0 48px; max-width: 1100px !important; }
     .files { font: 14px/1.7 ui-monospace, Menlo, monospace; }
