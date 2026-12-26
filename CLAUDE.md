@@ -21,7 +21,7 @@ The website consists of multiple standalone HTML pages:
 
 **Static Site with No Build Process**: This is a traditional static website with no build tools, bundlers, or package managers. All HTML, CSS, and JavaScript are written directly in the files.
 
-**Styling**: `css/site.css` styles the four main pages; change a color once, in its `:root`. The font is Hanken Grotesk (Google Fonts), the only external dependency.
+**Styling**: `css/site.css` styles the four main pages; change a color once, in its `:root`. The font is Hanken Grotesk (Google Fonts), the only external dependency. When you change `site.css`, raise the `?v=` number of its link in the four pages, so browsers do not keep the old copy.
 
 **JavaScript**: `js/site.js` opens and closes the project details. Only index.html loads it.
 
