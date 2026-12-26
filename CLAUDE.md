@@ -55,6 +55,7 @@ python3 -m http.server 8000
 
 - **/images/** - Project images, photos, backgrounds, logos
 - **/CV/** - PDF curriculum vitae
+- **/posters/** - Conference posters (the MethaneSAT ones are in /methanesat/assets/)
 - **/bib/** - BibTeX citation files for academic papers
 - **/fonts/** - Font files of the old template, unused
 
