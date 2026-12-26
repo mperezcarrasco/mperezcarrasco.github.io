@@ -35,6 +35,7 @@ main a:hover { text-decoration-thickness: 2px; }
 .sidebar nav { display: flex; flex-wrap: wrap; gap: 2px 22px; margin-top: 14px; color: var(--sidebar-text); }
 .sidebar nav a { padding: 10px 0; text-decoration: none; }
 .sidebar nav a:hover { color: #fff; text-decoration: underline; }
+.sidebar .profiles svg { display: block; width: 24px; height: 24px; fill: currentColor; }
 .sidebar [aria-current] { color: #fff; font-weight: 700; }
 
 /* Page */
@@ -97,6 +98,6 @@ dialog .close { position: sticky; top: 0; float: right; padding: 9px 16px; backg
   .sidebar .portrait { width: 104px; flex: none; }
   .sidebar nav { flex-direction: column; margin-top: 26px; font-size: 18px; }
   .sidebar nav a { padding: 7px 0; }
-  .sidebar .profiles { margin-top: auto; }
+  .sidebar .profiles { flex-direction: row; margin-top: auto; }
   main { padding: 56px clamp(36px, 4.5vw, 72px) 80px; }
 }
