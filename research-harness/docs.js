@@ -27,6 +27,7 @@ function draw(page) {
   if (!s) return [nav, `<h1>${name(page)}</h1><p class="sub">${line(page)}</p><br>${page === 'which' ? situationTable() + `<br><p>To see the skills in order, read the ${link('example')}.</p>` : page === 'example' ? EXAMPLE_INTRO + walkthrough() : PAGES[page][1]}${pager}`];
   return [nav, `<h1>/${page}${tag(page)}</h1><p class="sub">${s.line}</p>${facts(s)}${readSkill(page)}${credit(page)}
     <h2>What it does</h2><p>${s.what}</p>
+    ${s.how ? `<h2>How it works</h2>${s.how}` : ''}
     <h2>When to use it</h2>${whenTable(s)}
     ${s.concept ? `<h2>${s.concept[0]}</h2><p>${s.concept[1]}</p>` : ''}
     <h2>Common questions</h2>${s.faq ? s.faq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p><br>`).join('') : '<p class="todo">To write when we work on this page.</p>'}

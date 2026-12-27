@@ -1,6 +1,21 @@
 // Text of the documentation. Source: the SKILL.md files and the README of the harness.
 const START = { you: 'You type it', either: 'You type it, or the agent loads it', agent: 'The agent loads it', once: 'You type it, once per project' };
 
+// The diagram of /scientific-ideation. The height of the shape is the number of ideas still open.
+const IDEATION_DIAGRAM = `<div class="shape" tabindex="0"><svg viewBox="0 0 1060 375" role="img" aria-label="Converge: phase 1, Context, turns a vague idea into one problem. Diverge: phase 2, Explore, collects many ideas. Converge: phase 3, Connect, leaves two or three finalists; phase 4, Evaluate, leaves one direction; phases 5 and 6, Grilling and Synthesis, turn it into docs/project.md. From Evaluate you can go back to Explore for one more short round, or stop.">
+<defs><marker id="shape-tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#004a87"/></marker></defs>
+<g class="move"><text x="105" y="22">Converge</text><text x="305" y="22" class="blue">Diverge</text><text x="675" y="22">Converge</text></g>
+<g class="small"><text x="105" y="43">agree on the problem</text><text x="305" y="43">collect ideas, judge none</text><text x="675" y="43">choose one idea and plan it</text></g>
+<path d="M25 54H185M425 54H925" stroke="#111" stroke-width="2"/><path d="M195 54H415" stroke="#004a87" stroke-width="2"/>
+<path d="M20 115L190 159V191L20 235ZM420 70L560 133L700 159H930V191H700L560 217L420 280Z" fill="#e4e4e4"/><path d="M190 159L420 70V280L190 191Z" fill="#bcd3e6"/>
+<text x="72" y="180">a vague idea</text><text x="190" y="130">one problem</text><text x="352" y="180">many ideas</text><text x="556" y="180">2 or 3 finalists</text><text x="700" y="130">one direction</text>
+<rect x="930" y="153" width="122" height="44" fill="#111"/><text x="991" y="180" class="file">docs/project.md</text>
+<path d="M190 292V316M420 292V316M560 292V316M700 292V316M810 292V316" stroke="#d9d9d9"/>
+<g class="phase"><text x="105" y="310">1 Context</text><text x="305" y="310">2 Explore</text><text x="490" y="310">3 Connect</text><text x="630" y="310">4 Evaluate</text><text x="755" y="310">5 Grilling</text><text x="870" y="310">6 Synthesis</text></g>
+<g fill="none" stroke="#004a87" stroke-width="1.6"><path d="M610 322V343H305V324" stroke-dasharray="5 4" marker-end="url(#shape-tip)"/><path d="M660 322V346" marker-end="url(#shape-tip)"/></g>
+<g class="small blue"><text x="457" y="364">new ideas from the papers: one more short round</text><text x="735" y="364">or stop: no idea is worth it</text></g>
+</svg></div><p class="note">The height of the shape is the number of ideas still open.</p>`;
+
 const SKILLS = {
   'setup-research-harness': { start: 'once', line: 'Add the hooks that keep the project notes up to date.',
     what: 'The installer copies skills but not hooks. This skill adds four hooks to Claude Code or Codex: a brief at the start of a session, a reminder to record what was settled, a check after an edit, and a check at the end of a turn. It also turns the superpowers plugin off in this project, because its workflow competes with the coding skills.',
@@ -37,6 +52,7 @@ const SKILLS = {
     needs: 'A starting point to compare with, such as main.', writes: 'Nothing. The reports are in the chat.', stops: 'It asks for the starting point or the spec if it cannot find them.', fit: ['scientific-implement-spec', 'scientific-tdd'] },
   'scientific-ideation': { start: 'you', line: 'Take a research idea to an agreed plan.',
     what: 'It reads your data and notes, asks for your ideas first, adds its own, and then tests the best ones. You choose one direction, and the agent interviews you until the plan is clear. “Do not do this project” is also a valid result.',
+    how: IDEATION_DIAGRAM,
     when: [['You start a project', '/scientific-ideation'], ['The question or a hypothesis needs a new look', '/scientific-ideation'], ['The plan is clear and you must design one experiment', '/grilling']],
     needs: 'Nothing.', writes: 'docs/project.md, and a session file in docs/ideation/ so that you can stop and continue.', stops: 'It waits for your ideas, for your choice of direction, and for your OK on the final plan.', fit: ['literature-search', 'grilling', 'research-kb'] },
   'literature-search': { start: 'either', line: 'Find papers, read them in full and store them with checked metadata.',
