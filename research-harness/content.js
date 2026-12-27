@@ -5,7 +5,9 @@ const SKILLS = {
   'setup-research-harness': { start: 'once', line: 'Add the hooks that keep the project notes up to date.',
     what: 'The installer copies skills but not hooks. This skill adds four hooks to Claude Code or Codex: a brief at the start of a session, a reminder to record what was settled, a check after an edit, and a check at the end of a turn. It also turns the superpowers plugin off in this project, because its workflow competes with the coding skills.',
     when: [['You just installed the skills', '/setup-research-harness'], ['You updated them', '/setup-research-harness again'], ['You want to remove them', '/setup-research-harness first, then the installer']],
-    needs: 'The skill scientific-context, installed in the project or globally.', writes: 'The hooks in your agent’s settings file, and .scientific-context.yaml if you set the project up.', stops: 'It shows each change to your settings and waits for your yes.', fit: ['scientific-ideation', 'scientific-context'] },
+    needs: 'The skill scientific-context, installed in the project or globally.', writes: 'The hooks in your agent’s settings file, and, if you set the project up, .scientific-context.yaml, docs/progress/ and docs/decisions/.', stops: 'It shows each change to your settings and waits for your yes.', fit: ['scientific-ideation', 'scientific-context'],
+    faq: [['What does it change on my computer?', 'It adds four hooks to your agent’s settings file. It shows you each change first.'], ['It asks where runs are saved. What do I answer?', 'The folder where your experiments write their output. The folder must already exist.'], ['Why does it turn superpowers off?', 'Its workflow competes with the coding skills. It is off only in this project.'], ['Do I need it if I only want one skill?', 'Only if you want the project to keep notes. /grilling, for example, works without it.'], ['Do my colleagues have to run it too?', 'No, if you installed in the project and commit what the installer and the setup wrote: .agents/, .claude/ (or .codex/), skills-lock.json, .scientific-context.yaml and docs/. The hooks use paths inside the project. Each person who uses Codex must still trust the hooks once. The harness is private, so commit it only to a private repository.']],
+    signs: ['It shows the changes and waits for your yes.', 'At the end, it reports “hooks current” for your agent.', 'The project has .scientific-context.yaml, docs/progress/ and docs/decisions/.', 'In a new session, the agent can tell you where the project stands before you explain it.'] },
   'grilling': { start: 'either', line: 'Get interviewed about a plan or an experiment before you build it.',
     what: 'The agent asks about every choice in your plan, in rounds. Each question comes with a recommended answer, so “yes” is a full reply. Your answers decide the next questions. It looks up facts in your files by itself and asks you only for decisions. It writes no code.',
     when: [['You are about to run an experiment', '/grilling'], ['You want to build something and the design is not clear', '/grilling'], ['You have only a vague idea, no project plan', '/scientific-ideation'], ['The design is agreed and you want code', '/scientific-to-spec']],
@@ -29,9 +31,9 @@ const SKILLS = {
     what: 'The same rules as the whole-spec version, but in the session you are in, so you can follow each step.',
     when: [['You want to build one ticket', '/scientific-implement'], ['You want the whole spec built', '/scientific-implement-spec']],
     needs: 'scientific-tdd and scientific-code-review.', writes: 'Code and tests on the branch of the spec.', stops: 'At a choice that could change a result, and before the merge.', fit: ['scientific-code-review', 'scientific-to-tickets'] },
-  'scientific-code-review': { start: 'either', line: 'Review a change against your standards, the spec and the raw data.',
-    what: 'Three reviewers work separately. One checks the code against your standards and looks for faults that corrupt a result without an error. One compares the code with the spec. One recomputes the key numbers from the raw data, with its own code.',
-    when: [['You want to review a branch', '/scientific-code-review'], ['You want to check a finished run', '/scientific-code-review, and name the run'], ['You are using an implement skill', 'nothing, it runs the review itself']],
+  'scientific-code-review': { start: 'either', line: 'Review a change against your standards and the spec.',
+    what: 'Two reviewers work separately. One checks the code against your standards and looks for faults that corrupt a result without an error, such as a wrong input that the run accepts. The other compares the code with the spec. Neither computes the results again.',
+    when: [['You want to review a branch', '/scientific-code-review'], ['You are using an implement skill', 'nothing, it runs the review itself']],
     needs: 'A starting point to compare with, such as main.', writes: 'Nothing. The reports are in the chat.', stops: 'It asks for the starting point or the spec if it cannot find them.', fit: ['scientific-implement-spec', 'scientific-tdd'] },
   'scientific-ideation': { start: 'you', line: 'Take a research idea to an agreed plan.',
     what: 'It reads your data and notes, asks for your ideas first, adds its own, and then tests the best ones. You choose one direction, and the agent interviews you until the plan is clear. “Do not do this project” is also a valid result.',
@@ -59,7 +61,7 @@ const SKILLS = {
     needs: 'Nothing.', writes: 'Tests and code.', stops: 'You confirm where the tests go, unless an approved spec already says it.', fit: ['scientific-implement', 'scientific-code-review'] },
 };
 
-// The hooks page: what the agent reads, with the texts that hook.py of v0.3.5 gives for the invented project of the Example page.
+// The hooks page: what the agent reads, with the texts that hook.py of v0.3.5 for an invented project that measures CO₂ in a city.
 // When hook.py changes, run it again and copy its texts here.
 const HOOK_TEXTS = {
   rules: `This project keeps its shared context in docs/: glossary, decisions and progress.
@@ -111,10 +113,19 @@ ${moment('Before it stops', hookLayer('What is still missing', 'Stop', `<p>Only 
 
 const PAGES = { // pages that are not a skill
   spec: ['Spec-driven development', ''],
-  install: ['Install', `<p>Run this in your own terminal, in the folder of your project. If an agent runs it, the installer asks nothing and installs every skill.</p>
+  install: ['Install', `<h2>1. Get access</h2><p>The repository is private. Send Manuel your GitHub username, and accept the invitation from GitHub.</p>
+<h2>2. Run the installer</h2><p>Run this in your own terminal, in the folder of your project.</p>
 <pre>npx skills@latest add mperezcarrasco/research-harness</pre>
-<p>The repository is private. Send Manuel your GitHub username first, and accept the invitation from GitHub.</p>
-<p>Then start your agent in the project, run <a href="#setup-research-harness">/setup-research-harness</a> and open a new session. In Codex, open <code>/hooks</code> and trust the four hooks first.</p>
+<p>It asks four things. We recommend:</p>
+<table><tr><th>It asks</th><th>Choose</th><th>Why</th></tr><tr><td>Which skills</td><td>All</td><td>The skills that build code need each other.</td></tr><tr><td>Which agents</td><td>The ones you use</td><td>Claude Code, Codex, or both.</td></tr><tr><td>Project or global</td><td>Project</td><td>Each project keeps its version until you update it there.</td></tr><tr><td>Symlink or copy</td><td>Symlink</td><td>All your agents read the same files.</td></tr></table>
+<h2>3. Set the project up</h2><p>Start your agent in the project and run <a href="#setup-research-harness">/setup-research-harness</a>. In Codex, type <code>$setup-research-harness</code>, and when it ends, open <code>/hooks</code> and trust the four hooks. Then open a new session.</p>
+<h2>Check that it worked</h2><pre>npx skills@latest list</pre><p>Run it in the project’s folder. It lists the 13 skills, each with the source <code>mperezcarrasco/research-harness</code>.</p>
+<h2>If something goes wrong</h2>
+<h3>The installer cannot reach the repository</h3><p>Check that you accepted the invitation, and that git on your computer uses the GitHub account you sent. This command must print a line and no error:</p><pre>git ls-remote https://github.com/mperezcarrasco/research-harness HEAD</pre><br>
+<h3>A skill does not do what these pages say</h3><p>You may have an older global copy. In Claude Code, a global skill wins over the one in the project. <code>npx skills@latest list -g</code> shows the global ones, and <code>npx skills@latest remove --global &lt;name&gt;</code> removes one.</p><br>
+<h3>Codex does not remember the project</h3><p>Open <code>/hooks</code> and trust the four hooks. Codex skips them until you do, and asks again when they change.</p><br>
+<h3>It asked nothing and installed everything</h3><p>This happens when an agent runs the installer. Run <code>npx skills@latest remove</code> to choose what to take out, or remove everything and run the installer yourself.</p><br>
+<h3>Something else</h3><p><a href="https://github.com/mperezcarrasco/research-harness/issues">Open an issue</a> with what you typed and what happened. For access, write to Manuel.</p>
 <h2>What you need</h2><p>macOS or Linux, Python 3.9 or newer (3.11 for research-kb and class-builder), Node.js, and pdftotext for the literature skills.</p>`],
   example: ['Example', null],
   which: ['Which skill do I need?', null],
@@ -134,14 +145,14 @@ const PAGES = { // pages that are not a skill
   hooks: ['The hooks', `<p>Hooks are commands that your agent runs by itself at fixed moments. They act only in a project with a <code>.scientific-context.yaml</code>.</p>
 <table><tr><th>Moment</th><th>What the agent gets</th></tr><tr><td>Session start</td><td>The brief: where each task stands, what comes next, and the current choices</td></tr><tr><td>Each message</td><td>One line that reminds it to record what was settled</td></tr><tr><td>After an edit</td><td>The problems of the entry it edited</td></tr><tr><td>End of a turn</td><td>The runs that no entry names, and the notes that are unfinished or have errors</td></tr></table>
 <h2>What the agent reads</h2>
-<p>The main parts of what the agent reads in a session, from top to bottom. The blocks with a black border come from the hooks, with their exact words. The order inside “At the start” can differ. The project is the invented one of the <a href="#example">Example</a>, and long paths are shortened.</p>
+<p>The main parts of what the agent reads in a session, from top to bottom. The blocks with a black border come from the hooks, with their exact words. The order inside “At the start” can differ. The project is invented: it measures CO₂ in a city. Long paths are shortened.</p>
 ${PROMPT_DIAGRAM}
 <h2>What no hook checks</h2>
 <p>If you settle a choice in the chat and the agent does not write it down, no hook notices. The hooks read files, not the meaning of the conversation, so the reminder is all they can do here. If you do not see a line such as “Wrote D002”, ask the agent to record the choice.</p>`],
   words: ['Words we use', `<table><tr><th>Word</th><th>Meaning</th></tr><tr><td>Skill</td><td>A file of instructions that the agent loads for one kind of work</td></tr><tr><td>Hook</td><td>A command that the agent’s program runs at a fixed moment</td></tr><tr><td>Brief</td><td>The summary of the project that a new session starts with</td></tr><tr><td>Decision</td><td>A choice that later work must follow and that could change a result</td></tr><tr><td>Progress entry</td><td>A note of what a step of work found and where it stands</td></tr><tr><td>Spec</td><td>What the code must do, and how we will know it is right</td></tr><tr><td>Ticket</td><td>A small part of a spec that works from end to end</td></tr></table>`],
   limits: ['Known limits', `<ul><li>class-builder is experimental. Its review of the teaching can give different answers on the same lecture.</li><li>scientific-ideation has passed scripted cases, but not yet a full real session.</li><li>literature-search cannot use Semantic Scholar without a key, or dblp.</li><li>In Claude Code, a global skill wins over a project skill with the same name. Remove an older global copy first.</li><li>With very many global skills, Codex may not pick a skill by itself. Type <code>$name</code> to start it.</li></ul>`],
   updates: ['Updates', `<pre>npx skills@latest update</pre><p>Then run <a href="#setup-research-harness">/setup-research-harness</a> again.</p>
-<table><tr><th>Version</th><th>What changed</th></tr><tr><td>v0.3.5</td><td>Three faults corrected in the hooks and the steps with sub-agents</td></tr><tr><td>v0.3.4</td><td>Faults from two audits corrected; each spec has its own branch</td></tr><tr><td>v0.3.0</td><td>Six new skills that take a design to tested code</td></tr><tr><td>v0.2.0</td><td>New design of the site</td></tr></table>`],
+<table><tr><th>Version</th><th>What changed</th></tr><tr><td>v0.4.1</td><td>The code review has two reviewers and no longer computes results a second time</td></tr><tr><td>v0.4.0</td><td>New style of the site. scientific-grilling-with-docs is gone: use /grilling. If it is still in your project, run <code>npx skills@latest remove scientific-grilling-with-docs</code></td></tr><tr><td>v0.3.5</td><td>Three faults corrected in the hooks and the steps with sub-agents</td></tr><tr><td>v0.3.4</td><td>Faults from two audits corrected; each spec has its own branch</td></tr><tr><td>v0.3.0</td><td>Six new skills that take a design to tested code</td></tr><tr><td>v0.2.0</td><td>New design of the site</td></tr></table>`],
 };
 
 const GROUPS = [
@@ -153,23 +164,23 @@ const GROUPS = [
 ];
 
 const SITUATIONS = [
-  ['Start', [['I am new here', 'install'], ['I installed the skills', 'setup-research-harness'], ['I have an idea but no plan', 'scientific-ideation']]],
-  ['Learn', [['I need papers on a question', 'literature-search'], ['I must learn a subject from papers', 'class-builder']]],
+  ['Start', [['I am new here', 'install'], ['I installed the skills', 'setup-research-harness'], ['I have an idea but no plan', 'scientific-ideation'], ['My project already has code and results, but no written plan', 'scientific-ideation']]],
+  ['Learn', [['I need papers on a question', 'literature-search'], ['I have a DOI or an arXiv ID to add', 'literature-search'], ['I must learn a subject from papers', 'class-builder']]],
   ['Decide', [['I am about to run an experiment', 'grilling']]],
   ['Build', [['The design is agreed and I want code', 'scientific-to-spec'], ['I have a spec', 'scientific-to-tickets'], ['I have tickets, build them all', 'scientific-implement-spec'], ['I have one ticket or a small change', 'scientific-implement'], ['I want to fix a bug test-first', 'scientific-tdd']]],
-  ['Check', [['I want a branch or a run reviewed', 'scientific-code-review']]],
-  ['Come back', [['I want to see where the project is', 'research-kb'], ['I want something written down', 'scientific-context']]],
+  ['Check', [['I want a branch reviewed', 'scientific-code-review']]],
+  ['Come back', [['I want to see where the project is', 'research-kb'], ['I do not know what to do next', 'research-kb'], ['I want something written down', 'scientific-context']]],
 ];
 
 // The Example page. The project is invented; it shows no real result.
 const STORY = [
-  { t: 'Install', type: 'npx skills@latest add mperezcarrasco/research-harness', then: '/setup-research-harness', text: 'Run the first command in your own terminal, in the folder of the project. Then start your agent and type the second one. It shows the hooks it will add and waits for your yes.', skills: ['setup-research-harness'], files: ['.scientific-context.yaml'] },
-  { t: 'Agree on a plan', type: '/scientific-ideation', text: 'The agent reads your sensor data and notes, and asks for your ideas before it gives its own. You pick a direction. It interviews you until the question, the objectives and the stages are clear.', say: ['Agent', 'What result would make you stop this project?'], skills: ['scientific-ideation'], files: ['docs/project.md', 'docs/ideation/'] },
-  { t: 'Read what exists', type: 'Find papers on how to choose the CO₂ background of a city', text: 'You approve the search plan. The agent reads the papers in full and stores them with checked metadata. If the subject is new to you, ask for a class made from them.', skills: ['literature-search', 'class-builder'], files: ['docs/literature/', 'docs/classes/'] },
-  { t: 'Decide before you run', type: '/grilling', text: 'The agent asks about each choice of the experiment and recommends an answer. A choice that can change a result becomes a decision, and the config names it.', say: ['Agent', 'Which background do we subtract: the roof station, the lowest station, or none? I recommend the roof station.'], skills: ['grilling'], files: ['docs/glossary.md', 'docs/decisions/D001-….md'] },
-  { t: 'Build it', type: '/scientific-to-spec', then: '/scientific-to-tickets, then /scientific-implement-spec', text: 'Stay in the same session. The spec says what the code must do and which known answers it must reach. The tickets split the work. The agents build on a branch and stop when a choice could change a result.', skills: ['scientific-to-spec', 'scientific-to-tickets', 'scientific-implement-spec', 'scientific-implement', 'scientific-tdd'], files: ['docs/specs/T1.2-background/spec.md', 'docs/specs/T1.2-background/tickets/'] },
-  { t: 'Check the result', type: 'Yes, merge it', text: 'Before it asks for the merge, the agent gives you three reviews: your standards, the spec, and the key numbers recomputed from the raw data. You read them and decide.', skills: ['scientific-code-review'], files: [] },
-  { t: 'Come back next week', type: 'Where were we?', text: 'The agent recorded what the run showed. A new session starts with a brief: where each task stands, what comes next, and the current choices. To see it yourself, open the site.', skills: ['scientific-context', 'research-kb'], files: ['docs/progress/P001-….md', 'docs/topics.md', 'docs/index.md', 'site/'] },
+  { t: 'Install', type: 'npx skills@latest add mperezcarrasco/research-harness', then: '/setup-research-harness', text: 'Run the first command in your own terminal, in the folder of the project. Then start your agent and type the second one. It shows the hooks it will add and waits for your yes. Then it offers to set the project up and asks where you save your runs.', skills: ['setup-research-harness'], files: ['.scientific-context.yaml', 'docs/progress/', 'docs/decisions/'] },
+  { t: 'Agree on a plan', type: '/scientific-ideation', text: 'The agent reads your drill holes, samples and notes, and asks for your ideas before it gives its own. You pick a direction. It interviews you until the question, the objectives and the stages are clear.', say: ['Agent', 'What result would make you stop this project?'], skills: ['scientific-ideation'], files: ['docs/project.md', 'docs/ideation/'] },
+  { t: 'Read what exists', type: 'Find papers on predicting rare earths in clay from airborne radiometry', text: 'You approve the search plan. The agent reads the papers in full and stores them with checked metadata. If the subject is new to you, ask for a class made from them.', skills: ['literature-search', 'class-builder'], files: ['docs/literature/', 'docs/classes/'] },
+  { t: 'Decide before you run', type: '/grilling', text: 'The agent asks about each choice of the experiment and recommends an answer. A choice that can change a result becomes a decision, and the config names it.', say: ['Agent', 'How do we test the model: on random holes, or on whole zones it has not seen? I recommend whole zones, because holes close together look alike and make the model seem better than it is.'], skills: ['grilling'], files: ['docs/glossary.md', 'docs/decisions/D001-….md'] },
+  { t: 'Build it', type: '/scientific-to-spec', then: '/scientific-to-tickets, then /scientific-implement-spec', text: 'Stay in the same session for the spec and the tickets. The spec says what the code must do and which known answers it must reach. The tickets split the work. The agents build on a branch and stop when a choice could change a result.', skills: ['scientific-to-spec', 'scientific-to-tickets', 'scientific-implement-spec', 'scientific-implement', 'scientific-tdd'], files: ['docs/specs/T1.2-zone-model/spec.md', 'docs/specs/T1.2-zone-model/tickets/'] },
+  { t: 'Check the result', type: 'Yes, merge it', text: 'Before it asks for the merge, the agent gives you two reviews: the code against your standards, with the faults that corrupt a result without an error, and the code against the spec. You read them and decide.', skills: ['scientific-code-review'], files: [] },
+  { t: 'Come back next week', type: 'Where were we?', text: 'The agent recorded what the run showed. A new session starts with a brief: where each task stands, what comes next, and the current choices. To see it yourself, open the site with <a href="#research-kb">/research-kb</a>.', skills: ['scientific-context', 'research-kb'], files: ['docs/progress/P001-….md', 'docs/topics.md', 'docs/index.md', 'site/'] },
 ];
 
 const REPO = 'https://github.com/mperezcarrasco/research-harness';

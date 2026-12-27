@@ -35,11 +35,12 @@ function draw(page) {
 }
 
 /* The Example page: one project, step by step. */
-const EXAMPLE_INTRO = '<p class="note">The example is invented: a team measures CO₂ with stations in a city and wants to know how much the city emits.</p><br>';
+const EXAMPLE_INTRO = '<p class="note">The example is invented: a team looks for rare earths in clay. They have a few drill holes, surface samples and an airborne radiometry survey, and must choose which zones to explore next.</p><br>';
 function walkthrough() {
   const all = STORY.flatMap((s, i) => s.files.map(f => [f, i]));
   return `<div class="story"><div>${STORY.map((s, i) => `<section class="step" id="step-${i + 1}" data-i="${i}"><h2>${i + 1}. ${s.t}</h2><p class="note">You type</p><pre>${s.type}</pre>${s.then ? `<p class="note">Then</p><pre>${s.then}</pre>` : ''}<p>${s.text}</p>${s.say ? `<p class="say"><b>${s.say[0]}:</b> ${s.say[1]}</p>` : ''}${s.files.length ? `<p class="note">New in the project: ${s.files.join(', ')}</p>` : ''}<p class="note">Skills used: ${s.skills.map(link).join(', ')}</p></section>`).join('')}</div>
-    <aside class="files"><p class="note">Your project at this step</p><ul id="files">${all.map(([f, i]) => `<li data-i="${i}">${f}</li>`).join('')}</ul></aside></div>`;
+    <aside class="files"><p class="note">Your project at this step</p><ul id="files">${all.map(([f, i]) => `<li data-i="${i}">${f}</li>`).join('')}</ul></aside></div>
+    <h2>If your project is already running</h2><p>Do step 1 in the project’s folder. Then run ${link('scientific-ideation')}: it reads your code, data and results, and writes the plan from what exists. After that, start at the step you are at. To design the next experiment, that is step 4.</p>`;
 }
 
 function markFiles() {
